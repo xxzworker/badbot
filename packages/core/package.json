@@ -22,7 +22,7 @@
     "@earendil-works/pi-coding-agent": "1.7.0",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@pibot/protocol": "workspace:*",
-    "typebox": "1.3.27",
+    "typebox": "1.4.8",
     "undici": "7.30.2"
   },
   "devDependencies": {

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用问题
+    url: https://github.com/xxzworker/badbot/blob/main/docs/troubleshooting.md
+    about: 部署、登录、模型密钥、上传等常见问题先看排错文档；确认是 bug 再提 issue。
+  - name: 安全漏洞
+    url: https://github.com/xxzworker/badbot/security/advisories/new
+    about: 请阅读 SECURITY.md，通过私下渠道报告安全问题，不要公开创建 issue。

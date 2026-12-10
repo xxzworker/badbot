@@ -1,0 +1,45 @@
+# Images a person has looked at and found free of private content (real chats, names, hosts, keys).
+# One `shasum -a 256 <image>` line each; scan-public.mjs lists every other image as a warning.
+# 2026-11-13, checked by a coding agent (not yet by a person): app icons, tray icons and the logo preview,
+# all renders of docs/design/logo. The README and website screenshots still need a person.
+e1cd1fc3a7ef0e5e50c5233a9ebacbc965f6506da6e4e63de8579d17a071e985  docs/design/logo/preview.png
+c1a9d7304b50e80edf94ea64e482cd780af07ff058a3df90f326c3bc0cddb46b  packages/desktop/build-resources/icon.png
+d1e59886b56c62d2ebbd6185c5affd7f115c45f9c5f7fa8ec68eed4cc84b9ef3  packages/desktop/build-resources/pibot.iconset/icon_128x128.png
+f0ab3da2c74c3f9bc677a283f7ae28a90ec2d624f23334e52a2ee36d77831372  packages/desktop/build-resources/pibot.iconset/icon_128x128@2x.png
+85f077325d17cccd429fcf1c0d465a17a3dddd014c484714321eebe207730f67  packages/desktop/build-resources/pibot.iconset/icon_16x16.png
+291be2cc12b8856d2b94dc6a6c27c6218b482ce2c96faf686c177bea8c23ccf9  packages/desktop/build-resources/pibot.iconset/icon_16x16@2x.png
+f0ab3da2c74c3f9bc677a283f7ae28a90ec2d624f23334e52a2ee36d77831372  packages/desktop/build-resources/pibot.iconset/icon_256x256.png
+c1a9d7304b50e80edf94ea64e482cd780af07ff058a3df90f326c3bc0cddb46b  packages/desktop/build-resources/pibot.iconset/icon_256x256@2x.png
+291be2cc12b8856d2b94dc6a6c27c6218b482ce2c96faf686c177bea8c23ccf9  packages/desktop/build-resources/pibot.iconset/icon_32x32.png
+433fcac19adea91ae7356075231c35ff631d8666cd6009666743affec4a939eb  packages/desktop/build-resources/pibot.iconset/icon_32x32@2x.png
+c1a9d7304b50e80edf94ea64e482cd780af07ff058a3df90f326c3bc0cddb46b  packages/desktop/build-resources/pibot.iconset/icon_512x512.png
+277bc43dc51170d67de093f40847e792386bc78da1a43585b7a3bfbe63dafeea  packages/desktop/build-resources/pibot.iconset/icon_512x512@2x.png
+90ffca5a2f148d8af9dbef2fec349f8d24e533aafde7d64921d5fa4c862054f9  packages/desktop/src/tray.png
+37650d0bc4ebc9973f80453e228829d4f13174551aba25ccf22025918a669276  packages/desktop/src/tray@2x.png
+99f73814d1c9be15d945baa80a12442815c095c31d5b9726aa161709566a9816  packages/desktop/src/trayTemplate.png
+2fde0ec0e1d5d6f8a83f061cf03134993634aeff5a2313fb677450393ed6b845  packages/desktop/src/trayTemplate@2x.png
+afdb44941de372083022649aaee79543aaaf0dbda33192ca2ab4699040917a0c  packages/web/public/apple-touch-icon.png
+df0726e675fd1affb09ec4e7b33f8b9b18c9c20e40dc1c8a652a2b24a72343e7  packages/web/public/icon-192.png
+4ef7084a97ac5c775c2e7f8ee0f3acc13c467860405319056968f43ddf614f12  packages/web/public/icon-512.png
+bca4f80710f3e0301ff37ba2902695d3354bde94e84271923b52fd5c29621c30  packages/web/public/icon-maskable-512.png
+960928d9527d9f81a02956e8a39f94d9862c54320823b250fac192bfec15583c  packages/website/public/apple-touch-icon.png
+# 2026-11-29, checked by a coding agent at the owner's request: the README screenshots (the website copies are
+# byte-identical). Staged demo chats only; no real names, hosts, paths or keys.
+0b5c090c79a2a9f77232efd399aa74a36879ef3c679ee7259b61bd44117480db  docs/screenshots/readme/chat-classic-dark.jpg
+380eb0f7c19c20b2375869c4ddc13ca7e85e49f92ba41e2243b368d517aa82c9  docs/screenshots/readme/chat-classic-light.jpg
+b79b5d73659900111d8d0b6a7dd4d03f60f7ff24527e9edd234570fb8907b436  docs/screenshots/readme/chat-modern-dark.jpg
+a1285effa0048ce3e939485a5c22f690a77a955777d1fb1d90d2e2bd87c6ab07  docs/screenshots/readme/chat-modern-light.jpg
+65fc1184ed954317c3a8ede74cdfe50f762476e3ec39232e11017dd504867602  docs/screenshots/readme/group-classic-dark.jpg
+4bfa307a5db11b7ebb2e70945f6f1293c791217bd2349a50b59ce2d3491264c5  docs/screenshots/readme/group-classic-light.jpg
+4e402a8fa59035e85faee5503daa870c067be477e0226dbb76061711b40ad5af  docs/screenshots/readme/group-modern-dark.jpg
+bc9275f34b96cd040c2e23b2d0d4bedbec5a64fb11da10c6dc0e44580a2cee39  docs/screenshots/readme/group-modern-light.jpg
+6ee20742d7d1c259b6a0ea451b5c5892cd8d74fe0640a0f0d330cb995c6c0e57  docs/screenshots/readme/phone-classic-dark.jpg
+202b6908700dd40865fc195b01381240fcfbd8861024b2b427dd9b1eacc5a0a2  docs/screenshots/readme/phone-classic-light.jpg
+a7e568f98f9923f93c13a77536e951dd60aeeabc90e9e6baa69221c86408f428  docs/screenshots/readme/phone-modern-dark.jpg
+2dfe87bd632a285a0bff284708cfcab88b0596baa4310114b92fe2e0fbcfd247  docs/screenshots/readme/phone-modern-light.jpg
+# 2026-12-10, checked by a coding agent: the Android launcher foreground (the BadBot mascot) at five densities.
+61da30706f8757a44c8e974aa15c4b673c72cd078a1bca6702ee9a43b3f78753  packages/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png
+56c27e85953e7b90d8593513226073881b8408539d01920ce16f2d8ca038415e  packages/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png
+254ee076fc6f81645d9908a3386e62a0265e4e9bb5d1f9725e6befee17810a72  packages/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png
+1e6c681ed037f645850bcdd80a648fcbea8acf20c8c00fbcce36090efb6b5e02  packages/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png
+1c6cb3707d557b5393927b798b225349bd207812dda0a4a9a3d6561d3510822d  packages/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png

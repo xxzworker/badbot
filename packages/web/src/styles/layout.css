@@ -1,0 +1,53 @@
+/*
+ * Page layout of the modern style (packages/web/src/styles/layout.css).
+ * Narrow windows (925px and down) have no drawer: the chat list and the chat are separate full pages and
+ * exactly one is on screen (`sidebarOpen` means "list page showing"); wide windows show both side by side.
+ * Up to 768px the phone rules in chat.css make the list page; this file does the same from 769px. The
+ * breakpoint lives in hooks/usePageLayout.ts too. Classic keeps its own breakpoints and is left out.
+ * motion.css slides the pages when motion is allowed; this is the layout without it.
+ */
+@media (max-width: 925px) {
+  /* The chat under the list page is out of sight, focus order and hit-testing too, not just covered. */
+  .app-container.is-list-page .chat-main {
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 925px) {
+  :root:not([data-ui-style="classic"]) .sidebar-container {
+    display: contents;
+  }
+
+  :root:not([data-ui-style="classic"]) .sidebar-container .sidebar {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    display: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 40;
+  }
+
+  :root:not([data-ui-style="classic"]) .sidebar-container .sidebar.is-open {
+    display: flex;
+  }
+
+  :root:not([data-ui-style="classic"]) .sidebar-backdrop {
+    display: none;
+  }
+
+  /* The list's inner columns were sized for the card; on a page they follow its width. */
+  :root:not([data-ui-style="classic"]) .sidebar .rail-top,
+  :root:not([data-ui-style="classic"]) .sidebar .rail-bot-list,
+  :root:not([data-ui-style="classic"]) .sidebar .rail-footer {
+    width: 100%;
+  }
+  :root:not([data-ui-style="classic"]) .sidebar .rail-bot-row,
+  :root:not([data-ui-style="classic"]) .sidebar .rail-room-row {
+    width: calc(100% - 16px);
+  }
+}

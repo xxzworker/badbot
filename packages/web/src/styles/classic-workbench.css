@@ -1,0 +1,456 @@
+/*
+ * Classic workbench: the chat column on the bot-taste scale. The shared base rules drifted to a
+ * 16px / 1.7 reading size, shadowed bubbles and a dark date chip; classic goes back to 15/22 text,
+ * flat bubbles and three depths only (flat canvas, hairline cards, soft-shadow floating layers).
+ * Imported after the area files so these win at equal weight; modern never matches.
+ */
+
+/* 1. Messages: 15/22 text, 7px 12px padding, no shadow. Bot bubbles keep a near-invisible hairline;
+   a one-line user message reads as a pill. */
+:root[data-ui-style="classic"] .user-bubble,
+:root[data-ui-style="classic"] .assistant-bubble {
+  padding: 7px 12px;
+  font-size: var(--fs-md);
+  line-height: 22px;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+:root[data-ui-style="classic"] .assistant-bubble {
+  border-color: #1c1c1c06;
+}
+:root[data-ui-style="classic"] .typing-bubble {
+  box-shadow: none;
+}
+:root[data-ui-style="classic"] .message-row.is-user .user-bubble {
+  border-radius: 22px !important; /* beats the shared group-radius rule in chat.css */
+}
+/* A run of bot bubbles reads as one block: the corners facing the neighbour bubble tighten to 8px.
+   User pills stay round, as in bot-taste. */
+:root[data-ui-style="classic"] .message-row.is-assistant.is-group-first .assistant-bubble {
+  border-bottom-left-radius: 8px !important;
+}
+:root[data-ui-style="classic"] .message-row.is-assistant.is-group-middle .assistant-bubble {
+  border-top-left-radius: 8px !important;
+  border-bottom-left-radius: 8px !important;
+}
+:root[data-ui-style="classic"] .message-row.is-assistant.is-group-last .assistant-bubble {
+  border-top-left-radius: 8px !important;
+}
+/* One time per run, under its last bubble; a pending or failed message keeps its own line. Hide
+   the row completely rather than collapsing height to 0, or its .message-actions buttons spill
+   onto the seam between adjacent bubbles (always visible on touch, on hover on desktop). */
+:root[data-ui-style="classic"] .message-row.is-user:is(.is-group-first, .is-group-middle) .user-message-meta:not(:has(.delivery-tag)) {
+  display: none !important;
+}
+:root[data-ui-style="classic"] .user-bubble .markdown-body,
+:root[data-ui-style="classic"] .assistant-bubble .markdown-body {
+  font-size: inherit;
+  line-height: inherit;
+}
+/* The user bubble is a saturated fill: headings and table heads take its white, not --ink (3.3:1 on
+   the blue). A fenced block keeps its own card, so its code is --ink, not the bubble's white inline
+   chip (white on white in the light theme). */
+:root[data-ui-style="classic"] .user-bubble .markdown-body :is(h1, h2, h3, h4, th) {
+  color: inherit;
+}
+:root[data-ui-style="classic"] .user-bubble .markdown-body .code-block code {
+  background-color: transparent;
+  color: var(--ink);
+}
+@media (hover: hover) {
+  :root[data-ui-style="classic"] .user-bubble:hover {
+    box-shadow: none;
+  }
+}
+
+/* 2. Time and date are metadata: 12/16 muted text, not a chip. */
+:root[data-ui-style="classic"] .chat-date-pill {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0;
+}
+:root[data-ui-style="classic"] .message-time {
+  font-size: var(--fs-xs);
+  line-height: 16px;
+}
+
+/* 3. Cards are white with a hairline and no shadow; state is carried by a coloured title and
+   edge, not a tinted fill. Actions are pills, as everywhere else in classic. */
+:root[data-ui-style="classic"] .approval-card:not(.is-resolved) {
+  background-color: var(--surface);
+  border-color: color-mix(in srgb, var(--warning) 45%, var(--line));
+  border-radius: 14px;
+  box-shadow: none;
+  padding: 14px 16px;
+}
+:root[data-ui-style="classic"] .approval-reason {
+  color: var(--body);
+  line-height: 20px;
+}
+:root[data-ui-style="classic"] .approval-command {
+  border: 0;
+  background-color: var(--hover);
+  border-radius: var(--r-control);
+  line-height: 18px;
+}
+:root[data-ui-style="classic"] :is(.approval-actions, .ask-card) .ui-btn {
+  border-radius: var(--r-pill);
+  padding-inline: 14px;
+}
+:root[data-ui-style="classic"] .ask-card {
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+/* Code inside a reply: a white hairline block, 13px mono, a quiet lower-case language label. */
+:root[data-ui-style="classic"] .assistant-bubble .code-block {
+  border-radius: var(--r-card);
+}
+:root[data-ui-style="classic"] .code-block-header {
+  padding: 4px 8px 4px 12px;
+  background-color: transparent;
+}
+:root[data-ui-style="classic"] .code-block-lang {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+:root[data-ui-style="classic"] .code-block pre {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+:root[data-ui-style="classic"] .tool-image-card,
+:root[data-ui-style="classic"] .file-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: none;
+}
+:root[data-ui-style="classic"] .tool-image-card-img {
+  background: var(--hover);
+}
+:root[data-ui-style="classic"] .tool-image-card figcaption {
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+/* 4. Floating layers (header capsule, background job strip, composer) share one soft shadow. */
+:root[data-ui-style="classic"] .chat-header-pill,
+:root[data-ui-style="classic"] .job-chip,
+:root[data-ui-style="classic"] .composer-container {
+  box-shadow: var(--shadow-pill);
+}
+:root[data-ui-style="classic"] .job-chip {
+  border-radius: 14px;
+}
+:root[data-ui-style="classic"] .composer-container:focus-within {
+  border-color: #1c1c1c3d;
+  box-shadow: var(--shadow-composer);
+}
+:root[data-theme="dark"][data-ui-style="classic"] .composer-container:focus-within {
+  border-color: var(--line-strong);
+}
+:root[data-ui-style="classic"] .composer-plus-btn.ui-icon-btn {
+  background-color: var(--surface);
+}
+
+/* 5. Settings, as bot-taste's settings dialog: a 17/24 page title, quiet 13px muted group headings
+   over hairline cards, and 13/18 row help text. */
+:root[data-ui-style="classic"] .ui-settings-header__title {
+  font-size: 17px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+:root[data-ui-style="classic"] .ui-settings-header__desc {
+  font-size: 13px;
+  line-height: 18px;
+}
+:root[data-ui-style="classic"] .ui-settings-group__head {
+  margin: 0 0 8px 4px;
+}
+:root[data-ui-style="classic"] .ui-settings-group__title {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--muted);
+}
+:root[data-ui-style="classic"] .ui-settings-group__desc {
+  font-size: 13px;
+  line-height: 18px;
+}
+:root[data-ui-style="classic"] .ui-settings-group__body {
+  border-radius: 14px;
+  box-shadow: none;
+}
+:root[data-ui-style="classic"] .ui-settings-row {
+  padding: 16px;
+}
+:root[data-ui-style="classic"] .ui-settings-row__desc {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* 6. The secret input card speaks the same card language as approval and ask_user: hairline,
+   no shadow, 14px corners, pill actions. */
+:root[data-ui-style="classic"] .secret-request-card {
+  border-radius: 14px;
+  box-shadow: none;
+  padding: 14px 16px;
+}
+:root[data-ui-style="classic"] .secret-request-actions .ui-btn {
+  border-radius: var(--r-pill);
+  padding-inline: 14px;
+}
+
+/* 9. Chat rhythm: three steps, each one a kind of boundary, so a glance tells a message from the
+   working line, a job notice and the next turn.
+     tight  inside one kind: bubbles of a run, a card under its reply
+     kind   between kinds: a message to the working line or a job notice, a day to its messages
+     turn   between turns: the owner's message and the bot's reply
+   Desktop is a size up (6/16/28) for its bigger bubbles and longer lines; the phone block below
+   sets 4/12/24. Before this, wide screens had one flat step: the stream's 8px gap plus 10px over
+   every row and 2px under a run's bubbles put a run's bubbles 20px apart and two turns 18px. */
+:root[data-ui-style="classic"] .chat-main {
+  --rhythm-tight: 6px;
+  --rhythm-kind: 16px;
+  --rhythm-turn: 28px;
+}
+:root[data-ui-style="classic"] .messages-stream {
+  gap: var(--rhythm-tight);
+}
+:root[data-ui-style="classic"] .messages-stream > .message-row {
+  margin-block: 0;
+}
+:root[data-ui-style="classic"] .messages-stream > .message-row.is-user + .message-row:not(.is-user),
+:root[data-ui-style="classic"] .messages-stream > .message-row:not(.is-user) + .message-row.is-user {
+  margin-top: calc(var(--rhythm-turn) - var(--rhythm-tight));
+}
+:root[data-ui-style="classic"] .messages-stream > .turn-closing-row {
+  margin-block: calc(var(--rhythm-kind) - var(--rhythm-tight));
+}
+:root[data-ui-style="classic"] .messages-stream > .chat-date-separator {
+  margin: calc(var(--rhythm-turn) - var(--rhythm-tight)) 0 calc(var(--rhythm-kind) - var(--rhythm-tight));
+}
+:root[data-ui-style="classic"] .messages-stream > .chat-date-separator:first-child {
+  margin-top: var(--rhythm-kind);
+}
+:root[data-ui-style="classic"] .messages-stream > :is(.message-row, .approval-card, .ask-card) + .activity-slot {
+  margin-top: calc(var(--rhythm-kind) - var(--rhythm-tight));
+}
+:root[data-ui-style="classic"] .messages-stream > .message-row.is-assistant + :is(.approval-card, .ask-card) {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  /* 7. The phone list header hides its search icon for the modern search bar, which classic does
+     not render; without this the classic phone list has no way to search. */
+  :root[data-ui-style="classic"] .rail-top-actions .rail-top-action-search {
+    display: inline-flex !important; /* beats the shared phone rule in chat.css */
+  }
+
+  /* 8. On a phone a titled settings group is a one-card accordion. The desktop group rules above
+     (quiet 13px heading, gap under it, rounded body) would turn its toggle into grey caption text
+     and draw a second card inside the first. */
+  :root[data-ui-style="classic"] .ui-settings-group--foldable .ui-settings-group__head {
+    margin: 0;
+  }
+  :root[data-ui-style="classic"] .ui-settings-group--foldable .ui-settings-group__title {
+    color: var(--ink);
+    font-size: var(--fs-md);
+    line-height: 22px;
+  }
+  :root[data-ui-style="classic"] .ui-settings-group--foldable > .ui-settings-group__body {
+    border-radius: 0;
+  }
+
+  /* 9. Phone chat rhythm: the steps of the chat rhythm above at phone size, plus what only a phone
+     has: a 44px working line. The docked jobs and composer follow the rhythm in section 13. */
+  :root[data-ui-style="classic"] .chat-main {
+    --rhythm-tight: 4px;
+    --rhythm-kind: 12px;
+    --rhythm-turn: 24px;
+  }
+  :root[data-ui-style="classic"] .messages-stream > .activity-slot .activity-line {
+    margin-top: 0;
+  }
+  :root[data-ui-style="classic"] .messages-stream > .activity-slot.is-busy {
+    height: 44px; /* the phone working line is 44px; a 40px slot let it spill 2px into the gap above */
+  }
+}
+
+/* 10. Hover and press. A mouse sees a hover on everything that clicks, and a press one step darker
+   than the hover; touch keeps its own press rules (ui.css). The rules above that give the attach
+   button and the file card their classic look had also cancelled their hover. */
+@media (hover: hover) {
+  :root[data-ui-style="classic"] .composer-plus-btn.ui-icon-btn:hover:not(:disabled) {
+    background-color: var(--hover);
+  }
+  :root[data-ui-style="classic"] .file-card:hover,
+  :root[data-ui-style="classic"] .chat-header-pill:hover {
+    border-color: var(--line-strong);
+  }
+  :root[data-ui-style="classic"] :is(.ui-icon-btn, .composer-plus-btn.ui-icon-btn):active:not(:disabled) {
+    background-color: color-mix(in srgb, var(--ink) 11%, transparent);
+  }
+  /* Layered over the card's own surface, as its hover is, so the card never turns see-through. */
+  :root[data-ui-style="classic"] .file-card:active {
+    background-image: linear-gradient(color-mix(in srgb, var(--ink) 11%, transparent), color-mix(in srgb, var(--ink) 11%, transparent));
+  }
+}
+
+/* 11. The bot's details drawer, its sub-pages (媒体与链接, 记忆, 定时任务). The shared rules give them
+   the main page's 8px list inset, so their cards met the drawer's 16px rounded corners and each page
+   began flush under the header; in 记忆 a group heading sat straight on its wrapped button. Cards
+   take a 16px gutter (the drawer's corner radius)
+   with 8px of air under the header; groups are 20px apart, each heading 8px over its card. */
+:root[data-ui-style="classic"] .chat-details-content:has(> .memory-section, > .settings-wakeups, > .bot-library-content) {
+  padding: 8px 16px 24px;
+}
+:root[data-ui-style="classic"] .chat-details-pane .memory-section {
+  gap: 20px;
+}
+:root[data-ui-style="classic"] .chat-details-pane .memory-section .ui-settings-group + .ui-settings-group {
+  margin-top: 20px;
+}
+/* Heading left, its button right, one row; 32px tall with or without a button, so every group
+   starts on the same beat. */
+:root[data-ui-style="classic"] .chat-details-pane .memory-section .ui-settings-group__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  min-height: 32px;
+  margin: 0 0 8px;
+  padding: 0 4px;
+}
+:root[data-ui-style="classic"] .chat-details-pane .library-group-label {
+  margin-left: 4px;
+}
+
+/* 12. Hit areas. One bar for everything that clicks in classic: 28x28 with a mouse, the design
+   system's smallest control (--h-control-sm; WCAG 2.5.8 asks for 24), and 44x44 on a phone
+   (Apple's HIG and WCAG 2.5.5; the phone block in chat.css already sizes its own controls to
+   it). A control drawn smaller keeps its look: a transparent collar grows its hit area around
+   its centre up to the bar, as the code block's 复制/下载 and the wakeup switch already did. The
+   collar only adds where a side is short (min(0, 50% - half the bar)), so it never shrinks one.
+   Positioning goes through :where() so a control placed absolutely elsewhere stays put. */
+:root[data-ui-style="classic"] body {
+  --hit-min: var(--h-control-sm);
+}
+@media (max-width: 768px) {
+  :root[data-ui-style="classic"] body {
+    --hit-min: 44px;
+  }
+}
+:where(:root[data-ui-style="classic"]) :where(
+  .ui-btn, .ui-icon-btn, .ui-switch, .ui-segmented__item, .composer-action-btn, .code-action-btn,
+  .chat-details-name-edit, .library-filter, .avatar-color, .avatar-custom-color,
+  .settings-accent-chip, .settings-weekday, .settings-key-link, .rail-brand-slot, .ui-toast__close
+) {
+  position: relative;
+}
+:root[data-ui-style="classic"] :is(
+  .ui-btn, .ui-icon-btn, .ui-switch, .ui-segmented__item, .composer-action-btn, .code-action-btn,
+  .chat-details-name-edit, .library-filter, .avatar-color, .avatar-custom-color,
+  .settings-accent-chip, .settings-weekday, .settings-key-link, .rail-brand-slot, .ui-toast__close
+)::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc(50% - var(--hit-min) / 2));
+}
+/* A message's copy and edit icons sit side by side (22px with a mouse, 32px on a phone); their gap
+   is the bar minus the icon, so each collar reaches the bar without taking the neighbour's. */
+:root[data-ui-style="classic"] .message-actions {
+  gap: 6px;
+}
+@media (max-width: 768px) {
+  :root[data-ui-style="classic"] .message-actions {
+    gap: 12px;
+  }
+  /* The shared phone rule makes these static (chat.css), which anchored the collar to the meta
+     row instead of the icon. */
+  :root[data-ui-style="classic"] .message-actions .ui-icon-btn {
+    position: relative;
+  }
+  /* A code block clips its corners (overflow: hidden), so the header itself is the bar's height
+     and 复制 / 下载 grow into it rather than past it. */
+  :root[data-ui-style="classic"] .code-block-header {
+    min-height: 44px;
+    padding-block: 0;
+  }
+  /* Segments sit in a 3px padded, 1px bordered track that scrolls sideways when the labels run
+     long, and a scrolling track clips the collars to its inside: 38px segments make that inside
+     the bar. */
+  :root[data-ui-style="classic"] .ui-segmented__item,
+  :root[data-ui-style="classic"] .ui-segmented--sm .ui-segmented__item {
+    height: 38px;
+  }
+  /* Swatches are 34px; 10px apart, each collar (5px a side) ends where the next begins. */
+  :root[data-ui-style="classic"] .avatar-colors {
+    gap: 10px;
+  }
+  /* Text fields: the shared phone rule draws them 42px (32px for the custom emoji). */
+  :root[data-ui-style="classic"] .ui-input:not(textarea),
+  :root[data-ui-style="classic"] .settings-avatar-custom-input {
+    height: 44px;
+  }
+}
+
+/* 13. The bottom stack: the working line, the job and plan cards docked over the composer, and the
+   composer. Each gap used to be its own number: the list stopped 20px over the dock and the dock
+   added 8px, so the working line floated 28px above the job card it describes while that card
+   sat 8px (desktop) / 12px (phone) over the composer. Now they follow the chat rhythm (section 6):
+   cards stack tight, the composer is a kind apart, and the list stops a kind above the cards, or
+   tight when its last row is the working line, which describes them (its box already holds ~10px
+   of air under the text). A bare composer keeps the shared overlap, where the list ends at its top
+   edge under the fade. */
+:root[data-ui-style="classic"] .chat-workspace-body.has-messages:has(.job-bar-wrapper, .pinned-plan-bar) .chat-docked {
+  padding-top: 0;
+}
+:root[data-ui-style="classic"] .chat-workspace-body.has-messages:has(.job-bar-wrapper, .pinned-plan-bar) .chat-messages-scroll {
+  padding-bottom: calc(var(--docked-h, 72px) + var(--rhythm-kind));
+}
+:root[data-ui-style="classic"] .chat-workspace-body.has-messages:has(.job-bar-wrapper, .pinned-plan-bar):has(.messages-stream > .activity-slot.is-busy:last-child) .chat-messages-scroll {
+  padding-bottom: calc(var(--docked-h, 72px) + var(--rhythm-tight));
+}
+:root[data-ui-style="classic"] .chat-docked {
+  gap: var(--rhythm-kind);
+}
+:root[data-ui-style="classic"] .job-bar {
+  gap: var(--rhythm-tight);
+}
+:root[data-ui-style="classic"] .job-bar-toggle {
+  margin-top: var(--rhythm-tight);
+}
+/* A job card reads as the working line's second line: its spinner in the line's avatar column, its
+   title in the line's text column (avatar 32px desktop / 34px phone, then 10px; the card's 1px
+   border, 12px / 14px padding and 14px spinner leave 15px), at the line's size. It was 13px, the
+   only size here off the type scale. */
+:root[data-ui-style="classic"] .job-chip {
+  font-size: var(--fs-sm);
+}
+:root[data-ui-style="classic"] .job-chip-head {
+  gap: 15px;
+}
+
+@media (max-width: 768px) {
+  /* 14. 手动添加会话 ID (消息渠道): a phone stacks the field over its 添加 button in a column (settings.css),
+     where the field's flex: 1, a zero basis meant for the row, squeezed it to 20px and cut off its
+     placeholder. */
+  :root[data-ui-style="classic"] .channels-add-chat .ui-input {
+    flex: none;
+  }
+}

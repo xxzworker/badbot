@@ -1,0 +1,14 @@
+<resources>
+    <!-- A light parent matters: on Android 13+ the WebView reports prefers-color-scheme from the app theme.
+         values-night/ swaps the base for the dark one; values-v31/ adds the system launch screen. -->
+    <style name="Base.Theme.BadBot" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/badbot_accent</item>
+        <item name="android:windowBackground">@color/badbot_surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="Theme.BadBot" parent="Base.Theme.BadBot" />
+</resources>

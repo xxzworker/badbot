@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover is what makes env(safe-area-inset-*) non-zero on a notched phone: the page
+         paints under the notch and the home indicator, and the bars that touch an edge pay it back. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/icon.svg"
+    />
+    <title>BadBot</title>
+    <script>
+      // Paint the theme before anything renders. data-theme is always set: the chat styles key on
+      // it, so leaving it unset under a dark OS gave dark chrome with light chat rules. Without an
+      // explicit choice the OS decides and is followed live. Key and meaning mirror
+      // src/utils/theme.ts; the server allows this script by its hash (packages/server/src/static.ts).
+      try {
+        var media = window.matchMedia("(prefers-color-scheme: dark)");
+        // Chrome colour mirrors THEME_COLOR in src/utils/theme.ts (the light canvas and the dark one);
+        // this copy only exists because the stylesheet is not parsed yet when the script runs.
+        var paint = function () {
+          var stored = localStorage.getItem("pibot.theme");
+          var theme =
+            stored === "light" || stored === "dark" ? stored : media.matches ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = theme === "dark" ? "#0f151b" : "#ffffff";
+        };
+        paint();
+        media.addEventListener("change", paint);
+        var accent = localStorage.getItem("pibot.accent");
+        if (accent) document.documentElement.dataset.accent = accent;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

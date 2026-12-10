@@ -1,0 +1,6 @@
+# Keep LF everywhere so Windows checkouts do not rewrite shell scripts, snapshots or the lockfile.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.icns binary

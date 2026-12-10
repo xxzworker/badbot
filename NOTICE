@@ -1,0 +1,12 @@
+BadBot
+Copyright 2026 BadBot contributors.
+
+Built on pi (https://github.com/earendil-works/pi), MIT License, Copyright (c) 2025 Mario Zechner.
+
+Design ideas (no code copied unless listed below) from: DS-Bot, open-duet, OpenMausBot, rakazo (Apache-2.0),
+openclaw, hermes-agent (MIT). Files ported from Apache-2.0 projects are listed here:
+(none yet)
+
+Provider brand marks in packages/web/src/pages/settings/providerMarks.svg are path data from lobe-icons
+(@lobehub/icons-static-svg 1.104.0, https://github.com/lobehub/lobe-icons), MIT License, Copyright (c) 2023 LobeHub.
+The marks belong to their respective owners.

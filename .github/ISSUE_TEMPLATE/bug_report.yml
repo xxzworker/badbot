@@ -1,0 +1,50 @@
+name: Bug 报告
+description: 报告可复现的功能问题
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先搜索已有 issue。不要粘贴 API key、cookie、令牌或私人对话内容；安全问题请按 SECURITY.md 私下报告。
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 发生了什么？预期结果是什么？
+      placeholder: 请描述现象和预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 请给出最小复现步骤和必要的配置（删除敏感值）。
+      placeholder: |
+        1. …
+        2. …
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: BadBot 版本
+      description: 「设置 → 存储与备份」里显示的版本，或 git commit。
+      placeholder: 例如 a1b2c3d
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      description: 操作系统、Node.js/pnpm 版本；源码运行、Docker、npx badbot 还是桌面 App。
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图
+      description: 请先删除密钥、cookie、令牌、路径和私人内容。
+      render: text

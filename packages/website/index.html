@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BadBot — Build your own bot.</title>
+    <meta
+      name="description"
+      content="Build your own bot. 装在你自己服务器上的 bot：浏览器打开就能用，手机、Telegram、飞书都能找它。一直开着，危险的事先问你。基于 pi，Apache-2.0 开源。"
+    />
+    <link rel="canonical" href="https://badbot.cc" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://badbot.cc" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="BadBot — Build your own bot." />
+    <meta
+      property="og:description"
+      content="装在你自己服务器上的 bot：浏览器打开就能用，手机、Telegram、飞书都能找它。一直开着，危险的事先问你。"
+    />
+    <meta property="og:image" content="https://badbot.cc/chat-modern-light.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BadBot — Build your own bot." />
+    <meta
+      name="twitter:description"
+      content="装在你自己服务器上的 bot：浏览器打开就能用，手机、Telegram、飞书都能找它。一直开着，危险的事先问你。"
+    />
+    <meta name="twitter:image" content="https://badbot.cc/chat-modern-light.jpg" />
+    <meta name="theme-color" content="#fbfbf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

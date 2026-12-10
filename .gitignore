@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules
+dist
+*.tsbuildinfo
+
+# Runtime data: chats, memory, uploads and secrets.json live here
+data
+data-dev
+
+# Local config and credentials (.env.example is the template)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Packed tarballs
+/pibot-cli-*.tgz
+/badbot-*.tgz
+
+# Logs, test output, editor and OS files
+*.log
+test-results/
+.playwright-mcp/
+.DS_Store
+.idea/
+.vscode/
+
+# Team deployment state (who works here, generated compose and Caddyfile): kept on the server only.
+/deploy/tenants/

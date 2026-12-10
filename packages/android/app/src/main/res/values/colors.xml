@@ -1,0 +1,12 @@
+<resources>
+    <!-- Mirrors the canvas token in packages/web/src/styles/tokens.css until the shell samples the page's own colours. -->
+    <color name="badbot_surface">#FFFFFF</color>
+    <color name="badbot_field">#F4F4F5</color>
+    <color name="badbot_line">#1F1C1C1C</color>
+    <color name="badbot_text">#1C1C1E</color>
+    <color name="badbot_muted">#6E6E73</color>
+    <color name="badbot_error">#D93025</color>
+    <color name="badbot_accent">#126FD4</color>
+    <color name="badbot_on_accent">#FFFFFF</color>
+    <color name="badbot_icon_background">#FFEBD6</color>
+</resources>

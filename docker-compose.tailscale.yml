@@ -1,0 +1,43 @@
+# Optional: BadBot on your tailnet instead of behind a public reverse proxy (docs/deploy.md, Tailscale).
+# Your devices open https://badbot.<tailnet>.ts.net; no port is published on the host.
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.tailscale.yml in .env makes every docker compose command use it.
+# Needs Docker Compose 2.24 or newer (!reset, inline configs).
+services:
+  tailscale:
+    image: tailscale/tailscale:stable
+    restart: unless-stopped
+    environment:
+      # needed for the first login only (pass it on the command line, not in .env: the bot reads .env)
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
+      TS_AUTH_ONCE: "true"
+      TS_HOSTNAME: ${TS_HOSTNAME:-badbot}
+      TS_STATE_DIR: /var/lib/tailscale
+      # kernel networking, so the bot's own ssh to tailnet machines goes through the tunnel too
+      TS_USERSPACE: "false"
+      TS_SERVE_CONFIG: /config/serve.json
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - tailscale-state:/var/lib/tailscale
+    configs:
+      - source: tailscale-serve
+        target: /config/serve.json
+  pibot:
+    network_mode: service:tailscale
+    ports: !reset []
+    depends_on:
+      - tailscale
+    environment:
+      # only Tailscale Serve's HTTPS reaches it, not plain http://<tailnet ip>:8787
+      PIBOT_HOST: 127.0.0.1
+      PIBOT_TRUST_PROXY: 127.0.0.1
+configs:
+  tailscale-serve:
+    # HTTPS on 443 of this node, tailnet only (no Funnel); ${TS_CERT_DOMAIN} is filled in by the container
+    content: |
+      {"TCP": {"443": {"HTTPS": true}},
+       "Web": {"$${TS_CERT_DOMAIN}:443": {"Handlers": {"/": {"Proxy": "http://127.0.0.1:8787"}}}}}
+volumes:
+  tailscale-state:

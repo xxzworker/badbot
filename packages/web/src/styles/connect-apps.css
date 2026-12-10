@@ -1,0 +1,18 @@
+.connect-apps-search { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; color: var(--muted); }
+.connect-apps-search .ui-input { border: none; background: transparent; box-shadow: none; }
+.connect-apps-section { margin-bottom: 20px; }
+.connect-apps-section h3, .connect-apps-detail h3 { font-size: var(--fs-sm); font-weight: 500; margin-bottom: 10px; }
+.connect-apps-section h3 span { margin-left: 6px; color: var(--muted); }
+.connect-apps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; }
+.connect-apps-row { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 12px 4px; border: none; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: var(--fs-sm); text-align: left; cursor: pointer; }
+.connect-apps-row > svg { flex: none; color: var(--muted); }
+.connect-apps-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.connect-apps-state { color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+.connect-apps-action { border: 1px solid var(--line); border-radius: var(--r-pill); padding: 3px 10px; font-size: var(--fs-xs); }
+.connect-apps-detail { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; font-size: var(--fs-sm); }
+.connect-apps-detail h3 { margin: 0; }
+.connect-apps-detail p { color: var(--muted); }
+.connect-apps-hint { white-space: pre-wrap; overflow-wrap: anywhere; }
+.connect-apps-error { display: flex; align-items: center; gap: 12px; color: var(--danger); margin-bottom: 16px; }
+@media (hover: hover) { .connect-apps-row:hover { background: var(--hover); } }
+@media (max-width: 600px) { .connect-apps-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,17 @@
+/*
+ * Stylesheet entry. Order matters: tokens -> base -> shared primitives -> areas.
+ * Area files are owned by the area's components; see docs/ui-design.md.
+ */
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/ui.css";
+@import "./styles/chat.css";
+@import "./styles/classic-sidebar.css";
+@import "./styles/connect-apps.css";
+@import "./styles/mobile-glass.css";
+@import "./styles/markdown.css";
+@import "./styles/auth.css";
+@import "./styles/settings.css";
+@import "./styles/layout.css";
+@import "./styles/motion.css";
+@import "./styles/classic-workbench.css";

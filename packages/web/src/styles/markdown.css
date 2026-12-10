@@ -1,0 +1,378 @@
+/*
+ * Markdown typography, syntax highlighting, formulas, and tables.
+ * Follows BadBot's minimal, calm visual language.
+ */
+
+:root {
+  /* Syntax Highlighting (Light theme - subtle, elegant GitHub/Sublime inspired) */
+  --syntax-keyword: #cf222e;
+  --syntax-string: #0a3069;
+  --syntax-function: #8250df;
+  --syntax-number: #0550ae;
+  --syntax-comment: #6e7781;
+  --syntax-operator: #24292f;
+  --syntax-variable: #953800;
+  --syntax-type: #953800;
+  --syntax-constant: #0550ae;
+  --syntax-property: #0550ae;
+  --syntax-punctuation: #57606a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --syntax-keyword: #ff7b72;
+    --syntax-string: #a5d6ff;
+    --syntax-function: #d2a8ff;
+    --syntax-number: #79c0ff;
+    --syntax-comment: #8b949e;
+    --syntax-operator: #c9d1d9;
+    --syntax-variable: #ffa657;
+    --syntax-type: #ffa657;
+    --syntax-constant: #79c0ff;
+    --syntax-property: #79c0ff;
+    --syntax-punctuation: #8b949e;
+  }
+}
+
+:root[data-theme="dark"] {
+  --syntax-keyword: #ff7b72;
+  --syntax-string: #a5d6ff;
+  --syntax-function: #d2a8ff;
+  --syntax-number: #79c0ff;
+  --syntax-comment: #8b949e;
+  --syntax-operator: #c9d1d9;
+  --syntax-variable: #ffa657;
+  --syntax-type: #ffa657;
+  --syntax-constant: #79c0ff;
+  --syntax-property: #79c0ff;
+  --syntax-punctuation: #8b949e;
+}
+
+/* Links in markdown. --accent-ink is the accent's readable-on-surface shade: the raw accent measured
+   2.54:1 (green) to 4.23:1 (purple) on the assistant bubble in the light theme. */
+.markdown-body a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (hover: hover) {
+  .markdown-body a:hover {
+    filter: brightness(0.85);
+  }
+}
+
+/* A skill the bot mentions: a quiet chip that opens the skill in 长期记忆. */
+.markdown-body a.skill-pill {
+  display: inline-block;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.92em;
+  line-height: 1.5;
+  text-decoration: none;
+  vertical-align: baseline;
+}
+@media (hover: hover) {
+  .markdown-body a.skill-pill:hover {
+    filter: none;
+    background: var(--hover);
+  }
+}
+
+/* ==========================================================================
+   Code Block Container & Chrome
+   ========================================================================== */
+
+.code-block {
+  position: relative;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background-color: var(--surface);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background-color: var(--surface-sunken);
+  border-bottom: 1px solid var(--line);
+  user-select: none;
+}
+
+.code-block-lang {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.code-block-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.code-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-xs);
+  padding: 2px 7px;
+  font-size: var(--fs-2xs);
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1.4;
+  transition: background-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease);
+}
+
+@media (hover: hover) {
+  .code-action-btn:hover {
+    background-color: var(--hover);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+}
+
+.code-action-btn:active {
+  background-color: var(--selected);
+}
+
+/* Copy wears its icon so it reads as a button, not a stray label; a check replaces it for the
+   2s it says 已复制. The sanitizer keeps no stroke attributes, so the strokes are set here. */
+.code-btn-icon {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.code-btn-icon-done,
+.code-copy-btn.is-copied .code-btn-icon-copy {
+  display: none;
+}
+
+.code-copy-btn.is-copied .code-btn-icon-done {
+  display: block;
+}
+
+.code-copy-btn.is-copied {
+  color: var(--accent-ink);
+}
+
+.code-block pre {
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow-x: auto;
+}
+
+.code-block code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--ink);
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+
+/* Long code blocks in chat bubbles fold to 20 lines until expanded; document/skill viewers show them in full. */
+.code-expand-btn {
+  display: none;
+  width: 100%;
+  padding: 6px 12px;
+  border: none;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+
+@media (hover: hover) {
+  .code-expand-btn:hover {
+    background-color: var(--hover);
+    color: var(--ink);
+  }
+}
+
+:is(.assistant-message-container, .user-message-container):not(.is-streaming) .code-block.is-long .code-expand-btn {
+  display: block;
+}
+
+/* Not while streaming: the reply is still growing under the reader. */
+:is(.assistant-message-container, .user-message-container):not(.is-streaming) .code-block.is-long:not(.is-open) pre {
+  max-height: calc(var(--fs-sm) * 1.55 * 20 + 24px); /* 20 lines + padding */
+  overflow-y: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+}
+
+/* Prism Token Highlighting */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--syntax-comment);
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: var(--syntax-punctuation);
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: var(--syntax-number);
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: var(--syntax-string);
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: var(--syntax-operator);
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: var(--syntax-keyword);
+  font-weight: 500;
+}
+
+.token.function,
+.token.class-name {
+  color: var(--syntax-function);
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: var(--syntax-variable);
+}
+
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+/* KaTeX math formulas */
+.katex-block {
+  margin: 12px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--recessed);
+  text-align: center;
+}
+
+.katex-inline {
+  display: inline-block;
+  padding: 0 2px;
+  vertical-align: baseline;
+}
+
+.katex-error {
+  color: #cf222e;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9em;
+}
+
+/* Markdown tables.
+   A table wider than the bubble scrolls sideways inside .table-scroll instead of
+   squeezing its columns until words break mid-word. */
+.markdown-body .table-scroll,
+.message-bubble-body .table-scroll {
+  margin: 12px 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-body table,
+.message-bubble-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+  border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.08));
+  border-radius: var(--radius-sm, 6px);
+  overflow: hidden;
+  display: table;
+}
+
+.markdown-body .table-scroll > table,
+.message-bubble-body .table-scroll > table {
+  margin: 0;
+}
+
+.markdown-body th,
+.markdown-body td,
+.message-bubble-body th,
+.message-bubble-body td {
+  padding: 8px 12px;
+  min-width: 6em;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.06));
+}
+
+.markdown-body th,
+.message-bubble-body th {
+  background: var(--recessed);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.markdown-body tr:last-child td,
+.message-bubble-body tr:last-child td {
+  border-bottom: none;
+}
+
+@media (hover: hover) {
+  .markdown-body tbody tr:hover,
+  .message-bubble-body tbody tr:hover {
+    background: var(--recessed);
+  }
+}

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pibot · 从前方迎面放大浮现（Z轴透视）· 120fps 丝滑无卡顿</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: rgba(0, 0, 0, 0.08);
+    --bubble-bg: #ffffff;
+    --accent: #ee7a32;
+    --accent-light: rgba(238, 122, 50, 0.12);
+    --thinking-color: #3b82f6;
+    --thinking-light: rgba(59, 130, 246, 0.12);
+    --replying-color: #10b981;
+    --replying-light: rgba(16, 185, 129, 0.12);
+    --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 2px 8px -2px rgba(0, 0, 0, 0.03);
+  }
+  [data-theme="dark"] {
+    --bg: #0b0e14;
+    --card: #151a23;
+    --text: #f0f6fc;
+    --muted: #8b949e;
+    --border: rgba(255, 255, 255, 0.09);
+    --bubble-bg: #1c222e;
+    --accent: #f97316;
+    --accent-light: rgba(249, 115, 22, 0.18);
+    --thinking-color: #60a5fa;
+    --thinking-light: rgba(96, 165, 250, 0.18);
+    --replying-color: #34d399;
+    --replying-light: rgba(52, 211, 153, 0.18);
+    --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 30px 20px 80px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .container { max-width: 1040px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .title-group h1 {
+    font-size: 23px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.02em;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .subtitle {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 6px;
+    max-width: 780px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+  .btn-theme, .btn-action {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .btn-theme:hover, .btn-action:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .btn-action.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* 主舞台卡片 */
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+  }
+  .hero-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-title {
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .phase-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  /* 舞台 */
+  .hero-stage {
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    padding: 42px 30px;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 800px; /* 开启 3D 透视视距 */
+  }
+  .chat-row {
+    width: 100%;
+    max-width: 580px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  /* ==============================================================
+     GPU 硬件加速与性能关键：
+     - 使用 transform3d 和 scale3d，绝不触发 layout 重排；
+     - will-change: transform, opacity 提前分配合成层；
+     - 原地 Z 轴推进放大，无生硬横向冲撞，彻底杜绝掉帧与卡顿！
+     ============================================================== */
+  .avatar-wrap {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .bot-mascot {
+    width: 48px;
+    height: 48px;
+    overflow: visible;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+  }
+
+  /* 思考光晕（纯 CSS 渐显） */
+  .aura-glow {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(238, 122, 50, 0.3) 0%, rgba(238, 122, 50, 0) 70%);
+    opacity: 0;
+    transform: scale3d(0.8, 0.8, 1);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+  .is-thinking .aura-glow {
+    opacity: 1;
+    transform: scale3d(1.18, 1.18, 1);
+    animation: aura-pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes aura-pulse {
+    0%, 100% { transform: scale3d(1, 1, 1); opacity: 0.35; }
+    50% { transform: scale3d(1.25, 1.25, 1); opacity: 0.75; }
+  }
+
+  /* ==============================================================
+     5 款【从前方迎面放大浮现（Z-Axis Zoom-Forward）】核心动画
+     特点：原地由小及大、穿透浮现、轻柔缓冲、0 视觉卡顿！
+     ============================================================== */
+
+  /* 方案 1: 【水镜穿梭·优雅推近 · Mirror Zoom Forward】 (最推荐)
+     从前方深处由小（0.35）徐徐推至眼前，平滑穿透，到达后微弹绽放 */
+  @keyframes zoom-1-mirror {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 0, -120px) scale3d(0.35, 0.35, 1);
+    }
+    30% {
+      opacity: 1;
+    }
+    72% {
+      transform: translate3d(0, 0, 0) scale3d(1.08, 1.08, 1); /* 微过冲 */
+    }
+    88% {
+      transform: translate3d(0, 0, 0) scale3d(0.97, 0.97, 1);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+  }
+
+  /* 方案 2: 【花瓣翩然·旋转推近 · Blossom Spin-Forward】
+     一边向前放大推进，一边在原地优雅自转 360°，像花瓣飘向眼前绽放 */
+  @keyframes zoom-2-blossom {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -6px, -140px) scale3d(0.3, 0.3, 1) rotate(-180deg);
+    }
+    35% {
+      opacity: 1;
+    }
+    75% {
+      transform: translate3d(0, 0, 0) scale3d(1.07, 1.07, 1) rotate(10deg);
+    }
+    90% {
+      transform: translate3d(0, 0, 0) scale3d(0.98, 0.98, 1) rotate(-3deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg);
+    }
+  }
+
+  /* 方案 3: 【微风气泡·轻盈浮出 · Bubble Pop-Forward】
+     像一颗透明气泡从深处“噗~”地轻弹膨胀而出，落地水润果冻微晃 */
+  @keyframes zoom-3-bubble {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 10px, -90px) scale3d(0.4, 0.4, 1);
+    }
+    25% {
+      opacity: 1;
+    }
+    65% {
+      transform: translate3d(0, -2px, 0) scale3d(1.15, 0.92, 1); /* 膨胀压扁吸震 */
+    }
+    82% {
+      transform: translate3d(0, 0, 0) scale3d(0.95, 1.05, 1); /* 回弹拉伸 */
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+  }
+
+  /* 方案 4: 【清风舒展·迎面呼吸 · Soft Breath Emergence】
+     极其柔和安宁：迎面慢慢变大，到达眼前时像深呼吸一样向上伸展一下身体再坐定 */
+  @keyframes zoom-4-breath {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 0, -80px) scale3d(0.45, 0.45, 1);
+    }
+    30% {
+      opacity: 1;
+    }
+    60% {
+      transform: translate3d(0, -3px, 0) scale3d(0.95, 1.12, 1); /* 纵向舒畅伸展 */
+    }
+    80% {
+      transform: translate3d(0, 1px, 0) scale3d(1.04, 0.96, 1); /* 柔和回落 */
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+  }
+
+  /* 方案 5: 【探戈亮相·迎面轻跃 · Spotlight Leap】
+     迎面由小到大跃出，落地时身体微微向你侧倾致敬，随后回正 */
+  @keyframes zoom-5-spotlight {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 16px, -110px) scale3d(0.35, 0.35, 1) rotate(14deg);
+    }
+    28% {
+      opacity: 1;
+    }
+    70% {
+      transform: translate3d(0, -2px, 0) scale3d(1.09, 1.09, 1) rotate(-6deg);
+    }
+    88% {
+      transform: translate3d(0, 0, 0) scale3d(0.98, 0.98, 1) rotate(2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg);
+    }
+  }
+
+  /* 对话框气泡的前方生长动效 */
+  @keyframes bubble-forward-unfurl {
+    0% {
+      opacity: 0;
+      transform: translate3d(-10px, 0, -30px) scale3d(0.92, 0.92, 1);
+    }
+    70% {
+      opacity: 0.95;
+      transform: translate3d(2px, 0, 0) scale3d(1.01, 1.01, 1);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+  }
+
+  /* 动画应用类（使用 hardware-accelerated cubic-bezier） */
+  .anim-zoom-1 .bot-mascot { animation: zoom-1-mirror 0.85s cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
+  .anim-zoom-2 .bot-mascot { animation: zoom-2-blossom 0.95s cubic-bezier(0.2, 0.85, 0.25, 1) forwards; }
+  .anim-zoom-3 .bot-mascot { animation: zoom-3-bubble 0.85s cubic-bezier(0.34, 1.5, 0.64, 1) forwards; }
+  .anim-zoom-4 .bot-mascot { animation: zoom-4-breath 0.95s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+  .anim-zoom-5 .bot-mascot { animation: zoom-5-spotlight 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; }
+  .chat-bubble-wrap { animation: bubble-forward-unfurl 0.8s cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
+
+  /* 身体状态呼吸层（完全平滑 60/120fps） */
+  .mascot-body {
+    transform-origin: 32px 42px;
+    will-change: transform;
+    transition: transform 0.4s ease;
+  }
+  .is-thinking .mascot-body {
+    animation: state-thinking-breathe 1.8s ease-in-out infinite;
+  }
+  @keyframes state-thinking-breathe {
+    0%, 100% { transform: scale3d(1, 1, 1); }
+    35%      { transform: scale3d(1.03, 0.97, 1); }
+    70%      { transform: scale3d(0.985, 1.025, 1) translateY(-0.8px); }
+  }
+  .is-replying .mascot-body {
+    animation: state-replying-jiggle 0.95s ease-in-out infinite;
+  }
+  @keyframes state-replying-jiggle {
+    0%, 100% { transform: scale3d(1, 1, 1) rotate(0deg); }
+    25%      { transform: scale3d(1.03, 0.97, 1) translateY(0.4px) rotate(-0.5deg); }
+    55%      { transform: scale3d(0.975, 1.03, 1) translateY(-0.6px) rotate(0.5deg); }
+    80%      { transform: scale3d(1.01, 0.99, 1); }
+  }
+  .is-idle .mascot-body {
+    animation: state-idle-breathe 4.5s ease-in-out infinite;
+  }
+  @keyframes state-idle-breathe {
+    0%, 100% { transform: scale3d(1, 1, 1); }
+    35%      { transform: scale3d(1.012, 0.988, 1); }
+    70%      { transform: scale3d(0.992, 1.016, 1) translateY(-0.4px); }
+  }
+
+  /* 眼睛神态 */
+  .mascot-eyes {
+    transform-origin: 32px 31px;
+    transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .eyes-group-normal, .eyes-group-thinking, .eyes-group-happy { transition: opacity 0.25s ease; }
+  .eyes-group-thinking, .eyes-group-happy { opacity: 0; pointer-events: none; }
+  .eyes-group-normal { opacity: 1; }
+
+  .is-thinking .eyes-group-normal { opacity: 0; }
+  .is-thinking .eyes-group-thinking { opacity: 1; }
+  .is-thinking .mascot-eyes { transform: translateY(-1.8px) scale(0.95, 1.05); }
+
+  .is-replying .eyes-group-normal { opacity: 0; }
+  .is-replying .eyes-group-thinking { opacity: 0; }
+  .is-replying .eyes-group-happy { opacity: 1; }
+  .is-replying .mascot-eyes { transform: translateY(-0.5px) scale(1.08); }
+
+  /* 气泡样式 */
+  .chat-bubble-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+  .bubble-sender {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .status-pill {
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .status-pill.pill-thinking { background: var(--thinking-light); color: var(--thinking-color); }
+  .status-pill.pill-replying { background: var(--replying-light); color: var(--replying-color); }
+  .status-pill.pill-idle { background: var(--accent-light); color: var(--accent); }
+
+  .chat-bubble {
+    background: var(--bubble-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    border-top-left-radius: 4px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--text);
+    box-shadow: 0 2px 8px -2px rgba(0,0,0,0.05);
+    line-height: 1.6;
+    min-height: 74px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .bubble-thinking-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .thinking-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--thinking-color);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+  .typing-text { white-space: pre-wrap; word-break: break-word; }
+  .cursor-blink {
+    display: inline-block;
+    width: 2px;
+    height: 14px;
+    background: var(--accent);
+    vertical-align: middle;
+    margin-left: 2px;
+    animation: cursor 0.9s infinite;
+  }
+  @keyframes cursor { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+  /* 方案选择列表 */
+  .schemes-catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .scheme-pill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .scheme-pill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .scheme-pill-card.active {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .scheme-name {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .scheme-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .scheme-tag {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 600;
+    background: rgba(34, 197, 94, 0.12);
+    color: #16a34a;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="title-group">
+      <h1>🔍 从前方迎面放大浮现（Z 轴透视动效）<span class="tag">0 侧移 · 0 突兀 · 硬件加速</span></h1>
+      <p class="subtitle">
+        针对“不从左边进来、从前方进来放大、消除卡顿”的体验重构：<b>消除一切突兀的横向位移</b>，头像在原地由深处穿透浮现放大，配合 GPU 3D 硬件加速，极其顺滑流畅！
+      </p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-theme" onclick="toggleTheme()">🌓 切换深浅主题</button>
+      <button class="btn-action primary" onclick="runPipeline()">▶️ 播放当前全链路</button>
+    </div>
+  </header>
+
+  <!-- 主舞台 -->
+  <div class="hero-card">
+    <div class="hero-header">
+      <div class="hero-title">
+        <span id="active-scheme-title">🔍 方案 1：水镜穿梭·优雅放大推近</span>
+        <div class="phase-badge" id="phase-badge">✨ 前方放大浮现</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-action" onclick="replayEntranceOnly()">🔄 单独重播浮现</button>
+      </div>
+    </div>
+
+    <!-- 舞台展示 -->
+    <div class="hero-stage">
+      <div class="chat-row anim-zoom-1" id="chat-stage">
+
+        <div class="avatar-wrap" id="avatar-wrap">
+          <div class="aura-glow"></div>
+          <svg class="bot-mascot" viewBox="0 0 64 64" aria-hidden="true" id="mascot-svg">
+            <g class="mascot-body">
+              <path fill="#ee7a32" d="M55.25 26.5C57.5 30.4 57.5 35.6 55.25 39.5L49.25 49.89C47 53.78 42.5 56.38 38 56.38L26 56.38C21.5 56.38 17 53.78 14.75 49.89L8.75 39.5C6.5 35.6 6.5 30.4 8.75 26.5L14.75 16.11C17 12.22 21.5 9.62 26 9.62L38 9.62C42.5 9.62 47 12.22 49.25 16.11Z"/>
+              <g class="mascot-eyes" id="mascot-eyes">
+                <g class="eyes-group-normal" fill="#ffffff">
+                  <ellipse cx="25.5" cy="31" rx="3" ry="4.2"/>
+                  <ellipse cx="38.5" cy="31" rx="3" ry="4.2"/>
+                </g>
+                <g class="eyes-group-thinking" fill="#ffffff">
+                  <ellipse cx="26" cy="29.2" rx="2.8" ry="3.6"/>
+                  <ellipse cx="38" cy="29.2" rx="2.8" ry="3.6"/>
+                </g>
+                <g class="eyes-group-happy" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" fill="none">
+                  <path d="M 22.5 32 Q 25.5 28 28.5 32"/>
+                  <path d="M 35.5 32 Q 38.5 28 41.5 32"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="chat-bubble-wrap">
+          <div class="bubble-sender">
+            <span>Hex 助手</span>
+            <span class="status-pill pill-thinking" id="status-tag">思考中</span>
+          </div>
+
+          <div class="chat-bubble" id="bubble-box">
+            <!-- 动态流式内容 -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 方案选型卡片 -->
+    <div style="margin-top: 24px;">
+      <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">👇 点击选择你最喜欢的「从前方迎面放大」方案：</h3>
+      <div class="schemes-catalog">
+
+        <!-- 方案 1 -->
+        <div class="scheme-pill-card active" onclick="switchScheme(1)">
+          <div class="scheme-name">
+            <span>1. 水镜穿梭·优雅推近</span>
+            <span class="scheme-tag">首选推荐 · 极丝滑</span>
+          </div>
+          <p class="scheme-desc">
+            从深处（0.35）由小放大平滑推至眼前，到位后带有轻微水润微弹缓冲（scale 1.08 ➔ 1.0），零横向位移，视觉聚焦最自然。
+          </p>
+        </div>
+
+        <!-- 方案 2 -->
+        <div class="scheme-pill-card" onclick="switchScheme(2)">
+          <div class="scheme-name">
+            <span>2. 花瓣翩然·旋转推近</span>
+            <span class="scheme-tag" style="background:rgba(238,122,50,0.12); color:var(--accent);">带旋转舞姿</span>
+          </div>
+          <p class="scheme-desc">
+            在原地一边迎面放大推入，一边轻盈自转 360°，就像一朵旋转的花瓣迎面飘到你眼前绽放，融合了跳舞与透视放大。
+          </p>
+        </div>
+
+        <!-- 方案 3 -->
+        <div class="scheme-pill-card" onclick="switchScheme(3)">
+          <div class="scheme-name">
+            <span>3. 微风气泡·轻弹浮出</span>
+            <span class="scheme-tag">Q弹果冻感</span>
+          </div>
+          <p class="scheme-desc">
+            像一颗透明气泡从深处“噗~”地轻弹膨胀而出，触地瞬间软糖微晃，然后无缝衔接思考。
+          </p>
+        </div>
+
+        <!-- 方案 4 -->
+        <div class="scheme-pill-card" onclick="switchScheme(4)">
+          <div class="scheme-name">
+            <span>4. 清风舒展·迎面深呼吸</span>
+            <span class="scheme-tag">静谧舒展</span>
+          </div>
+          <p class="scheme-desc">
+            由远及近平稳放大，到达最佳视距后身体如深呼吸般纵向舒适拉伸，随后平稳落座，完全不刺眼。
+          </p>
+        </div>
+
+        <!-- 方案 5 -->
+        <div class="scheme-pill-card" onclick="switchScheme(5)">
+          <div class="scheme-name">
+            <span>5. 探戈亮相·迎面跃出</span>
+            <span class="scheme-tag">俏皮致意</span>
+          </div>
+          <p class="scheme-desc">
+            从深处轻跃放大，落地时身体微微侧倾致敬，随后转正进入思考，带有舞台谢幕后的俏皮感。
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let currentScheme = 1;
+let pipelineTimer = null;
+let typingInterval = null;
+
+const SCHEME_TITLES = [
+  "",
+  "🔍 方案 1：水镜穿梭·优雅推近",
+  "🔍 方案 2：花瓣翩然·旋转推近",
+  "🔍 方案 3：微风气泡·轻弹浮出",
+  "🔍 方案 4：清风舒展·迎面深呼吸",
+  "🔍 方案 5：探戈亮相·迎面跃出"
+];
+
+const fullReply = "懂你！从前方迎面放大（Z 轴透视推入）避免了突兀的侧方甩入，视线非常舒服自然。并且全部采用 GPU 3D 硬件加速（transform3d），动作与后续思考、笑眼回复之间没有任何跳帧！";
+
+function setStageState(state) {
+  const wrap = document.getElementById("avatar-wrap");
+  const tag = document.getElementById("status-tag");
+  const badge = document.getElementById("phase-badge");
+
+  wrap.classList.remove("is-thinking", "is-replying", "is-idle");
+  tag.classList.remove("pill-thinking", "pill-replying", "pill-idle");
+
+  wrap.classList.add(`is-${state}`);
+  tag.classList.add(`pill-${state}`);
+
+  if (state === "thinking") {
+    tag.innerText = "思考中…";
+    badge.innerText = "🧠 ② 思考中（光晕呼吸 + 眼神上扬）";
+  } else if (state === "replying") {
+    tag.innerText = "回复中…";
+    badge.innerText = "💬 ③ 回复中（笑眼 ^ ^ + 软糖微颤）";
+  } else {
+    tag.innerText = "就绪";
+    badge.innerText = "💤 ④ 答复完毕（安静慢呼吸待命）";
+  }
+}
+
+function typeText(text, done) {
+  clearInterval(typingInterval);
+  const box = document.getElementById("bubble-box");
+  box.innerHTML = `<span class="typing-text"></span><span class="cursor-blink"></span>`;
+  const span = box.querySelector(".typing-text");
+
+  let i = 0;
+  typingInterval = setInterval(() => {
+    if (i < text.length) {
+      span.textContent += text[i];
+      i++;
+    } else {
+      clearInterval(typingInterval);
+      const cur = box.querySelector(".cursor-blink");
+      if (cur) cur.remove();
+      if (done) done();
+    }
+  }, 26);
+}
+
+function runPipeline() {
+  clearTimeout(pipelineTimer);
+  clearInterval(typingInterval);
+
+  replayEntranceOnly();
+
+  // 1. 入场放大结束（约 0.85s）后，毫无顿挫地进入思考
+  pipelineTimer = setTimeout(() => {
+    setStageState("thinking");
+    document.getElementById("bubble-box").innerHTML = `
+      <div class="bubble-thinking-content">
+        <div class="thinking-spinner"></div>
+        <span>原地从前方浮现后，平滑过渡到思考中…</span>
+      </div>
+    `;
+
+    // 2. 思考 2.2 秒后平滑切换到回复
+    pipelineTimer = setTimeout(() => {
+      setStageState("replying");
+
+      typeText(fullReply, () => {
+        pipelineTimer = setTimeout(() => {
+          setStageState("idle");
+        }, 1200);
+      });
+
+    }, 2200);
+
+  }, 850);
+}
+
+function replayEntranceOnly() {
+  const row = document.getElementById("chat-row");
+  const stage = document.getElementById("chat-stage");
+
+  stage.className = "chat-row";
+  void stage.offsetWidth; // 触发 reflow 硬件重播
+  stage.classList.add(`anim-zoom-${currentScheme}`);
+
+  setStageState("idle");
+  document.getElementById("phase-badge").innerText = "✨ ① 前方放大浮现";
+}
+
+function switchScheme(idx) {
+  currentScheme = idx;
+  document.getElementById("active-scheme-title").innerText = SCHEME_TITLES[idx];
+
+  const cards = document.querySelectorAll(".schemes-catalog .scheme-pill-card");
+  cards.forEach((c, i) => {
+    c.classList.toggle("active", i + 1 === idx);
+  });
+
+  runPipeline();
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+}
+
+// 初始化
+runPipeline();
+</script>
+
+</body>
+</html>

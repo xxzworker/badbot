@@ -1,0 +1,25 @@
+# Internal history and research are not part of the public source tree.
+docs/archive/
+docs/research/
+docs/internal/
+
+# Internal task reports and specs are not part of the public source tree.
+docs/tasks/
+
+# Keep only the README screenshots; omit milestone and work-in-progress shots.
+docs/screenshots/*
+
+# Exploratory mascot concepts are not product assets.
+docs/design/mascot-concepts/
+
+# The exporter replaces the archived internal rules with the simplified public version.
+AGENTS.md
+
+# Stale web screenshots from October; the README uses docs/screenshots/readme.
+packages/web/docs/
+
+# A milestone screenshot script that writes into the screenshot folders above.
+packages/web/scripts/capture.cjs
+
+# Internal names the export scanner warns about; the list itself stays internal.
+scripts/public-scan-private.txt

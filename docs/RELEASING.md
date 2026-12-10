@@ -197,7 +197,7 @@ sqlite3 <数据目录>/pibot.db "SELECT date, bot_id, model, turns, input_tokens
 
 ## 11. 公开仓库
 
-公开仓库 `xxzcode/badbot` 只有一个根提交，不带开发历史里的提交作者和本机路径：
+公开仓库 `xxzworker/badbot` 只有一个根提交，不带开发历史里的提交作者和本机路径：
 
 ```sh
 OUT="$(mktemp -d)/badbot"
@@ -226,7 +226,7 @@ bash scripts/export-public.sh "$OUT"
 - 推之前看一眼 `git show --stat HEAD`。
 - 扫描列出的截图逐张看过，确认没问题后，把 `shasum -a 256 <图片>` 的输出追加到 `scripts/public-images-reviewed.txt`。
 - 扫描报了确认无害的内容（测试用的假密钥、上游依赖的作者邮箱等）：
-  - 用 `bash scripts/scan-public.sh "$OUT" --repo . --public-repo xxzcode/badbot --print-allow` 打出条目，逐条确认后追加到 `scripts/public-scan-allow.txt`。
+  - 用 `bash scripts/scan-public.sh "$OUT" --repo . --public-repo xxzworker/badbot --print-allow` 打出条目，逐条确认后追加到 `scripts/public-scan-allow.txt`。
   - 每个条目是“规则 + 文件 + 原文”的哈希，只放过这一处原文；同一行里新加的内容照样会报。
   - 升级依赖、重新生成 `THIRD_PARTY_NOTICES.md` 以后，也要这样补条目。
 - 文件数或体积超过上限、出现新目录时：确认新增的都该公开，再更新 `scripts/public-manifest.txt`。
@@ -256,5 +256,5 @@ bash scripts/export-public.sh "$OUT"
 **npm**（Actions → Publish npm CLI → 勾选 `publish`）：
 
 - 用 npm 的 trusted publishing 发布，工作流里没有 `NPM_TOKEN`。
-- 发布前要在 npmjs.com 的包设置里，把 `xxzcode/badbot` 的 `publish-npm.yml` 加为 trusted publisher。
+- 发布前要在 npmjs.com 的包设置里，把 `xxzworker/badbot` 的 `publish-npm.yml` 加为 trusted publisher。
 - 发布以后，把 README、官网和设置页里「npm 包发布以后」的说法改成正式说法。

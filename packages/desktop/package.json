@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xxzcode/badbot.git",
+    "url": "git+https://github.com/xxzworker/badbot.git",
     "directory": "packages/desktop"
   },
   "main": "dist/main.js",

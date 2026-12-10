@@ -20,7 +20,7 @@ type Theme = "light" | "dark";
 type UiStyle = "modern" | "classic";
 type LogKind = "routine" | "tool" | "bot" | "you";
 
-const REPO = "https://github.com/xxzcode/badbot";
+const REPO = "https://github.com/xxzworker/badbot";
 const DOCS = `${REPO}/blob/main/docs/deploy.md`;
 const RELEASES = `${REPO}/releases`;
 const LICENSE_URL = `${REPO}/blob/main/LICENSE`;
@@ -448,7 +448,7 @@ export function App(): JSX.Element {
           <p>一台能跑 Docker 的 Linux 机器就够：</p>
           <Shell
             lines={[
-              "git clone https://github.com/xxzcode/badbot.git && cd badbot",
+              "git clone https://github.com/xxzworker/badbot.git && cd badbot",
               "cp .env.example .env",
               "docker compose up -d --build",
               "docker compose exec pibot node packages/server/dist/admin.js set-password",
@@ -467,7 +467,7 @@ export function App(): JSX.Element {
           <Shell
             lines={[
               "# 离线演示模型，只照剧本走；去掉变量就是正式模式",
-              "git clone https://github.com/xxzcode/badbot.git && cd badbot",
+              "git clone https://github.com/xxzworker/badbot.git && cd badbot",
               "corepack enable && pnpm install && pnpm build",
               "PIBOT_FAKE_MODEL=1 pnpm start",
             ]}

@@ -163,7 +163,7 @@ export function hasDeveloperIdTeam(codesignOutput: string): boolean {
 }
 
 /** Matches `build.publish` in package.json; electron-builder tags each release `v<version>`. */
-export const RELEASES_URL = "https://github.com/xxzcode/badbot/releases";
+export const RELEASES_URL = "https://github.com/xxzworker/badbot/releases";
 
 export function releasePageUrl(version: string): string {
   return `${RELEASES_URL}/tag/v${encodeURIComponent(version)}`;

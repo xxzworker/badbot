@@ -50,7 +50,7 @@ BadBot 反过来。它装在你自己的服务器上，一个 Node 进程加一�
 一台能跑 Docker 的 Linux 机器就够：
 
 ```sh
-git clone https://github.com/xxzcode/badbot.git && cd badbot
+git clone https://github.com/xxzworker/badbot.git && cd badbot
 cp .env.example .env
 docker compose up -d --build
 docker compose exec pibot node packages/server/dist/admin.js set-password
@@ -86,7 +86,7 @@ pnpm admin restore badbot-2026-10-29.tgz --force   # 先停服务
 先在本机看看，不用服务器，也不用 key。需要 Node.js 22.19+。
 
 ```sh
-git clone https://github.com/xxzcode/badbot.git && cd badbot
+git clone https://github.com/xxzworker/badbot.git && cd badbot
 corepack enable && pnpm install && pnpm build
 PIBOT_FAKE_MODEL=1 pnpm start
 ```
@@ -97,7 +97,7 @@ PIBOT_FAKE_MODEL=1 pnpm start
 
 ## 下载 App
 
-桌面 App 可以连你的服务器，也可以自带服务端在本机跑（这时电脑关了它也就停了）。安装包在 [Releases](https://github.com/xxzcode/badbot/releases)：macOS（Apple 芯片 / Intel）、Windows、Linux。更新方式见 [docs/desktop.md](docs/desktop.md#更新)。Android 原生壳的安装、构建和限制见 [docs/android.md](docs/android.md)。
+桌面 App 可以连你的服务器，也可以自带服务端在本机跑（这时电脑关了它也就停了）。安装包在 [Releases](https://github.com/xxzworker/badbot/releases)：macOS（Apple 芯片 / Intel）、Windows、Linux。更新方式见 [docs/desktop.md](docs/desktop.md#更新)。Android 原生壳的安装、构建和限制见 [docs/android.md](docs/android.md)。
 
 ## 数据去哪
 

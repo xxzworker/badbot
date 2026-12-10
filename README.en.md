@@ -52,7 +52,7 @@ No subscriptions, no BadBot account. You only pay for your own model keys.
 Any Linux machine that can run Docker is enough:
 
 ```sh
-git clone https://github.com/xxzcode/badbot.git && cd badbot
+git clone https://github.com/xxzworker/badbot.git && cd badbot
 cp .env.example .env
 docker compose up -d --build
 docker compose exec pibot node packages/server/dist/admin.js set-password
@@ -84,7 +84,7 @@ Open your BadBot URL in a mobile browser, log in, and use **添加到主屏幕**
 Try it locally first—no server and no API key required. Requires Node.js 22.19+.
 
 ```sh
-git clone https://github.com/xxzcode/badbot.git && cd badbot
+git clone https://github.com/xxzworker/badbot.git && cd badbot
 corepack enable && pnpm install && pnpm build
 PIBOT_FAKE_MODEL=1 pnpm start
 ```
@@ -95,7 +95,7 @@ To switch to a real model, enter your key under **设置 → 模型与密钥** (
 
 ## Download the app
 
-The desktop app can connect to your server, or run the server bundled locally (in which case it stops when your computer is turned off). Installers are on [Releases](https://github.com/xxzcode/badbot/releases) for macOS (Apple Silicon / Intel), Windows, and Linux. See [docs/desktop.md](docs/desktop.md#更新) (Chinese) for how updates work.
+The desktop app can connect to your server, or run the server bundled locally (in which case it stops when your computer is turned off). Installers are on [Releases](https://github.com/xxzworker/badbot/releases) for macOS (Apple Silicon / Intel), Windows, and Linux. See [docs/desktop.md](docs/desktop.md#更新) (Chinese) for how updates work.
 
 ## Where your data goes
 

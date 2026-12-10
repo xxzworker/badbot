@@ -33,7 +33,7 @@
 ## Docker（可选）
 
 ```sh
-git clone https://github.com/xxzcode/badbot.git && cd badbot
+git clone https://github.com/xxzworker/badbot.git && cd badbot
 cp .env.example .env          # 可选：填写 DEEPSEEK_API_KEY（也可以之后在网页"设置 → 模型与密钥"里填）
 docker compose up -d --build
 docker compose exec pibot node packages/server/dist/admin.js set-password   # 设置主人密码

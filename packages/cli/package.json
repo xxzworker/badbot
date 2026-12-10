@@ -5,12 +5,12 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xxzcode/badbot.git",
+    "url": "git+https://github.com/xxzworker/badbot.git",
     "directory": "packages/cli"
   },
   "homepage": "https://badbot.cc",
   "bugs": {
-    "url": "https://github.com/xxzcode/badbot/issues"
+    "url": "https://github.com/xxzworker/badbot/issues"
   },
   "type": "module",
   "bin": {

@@ -1,0 +1,199 @@
+/* The quiet sidebar belongs only to classic; modern keeps its existing layout. */
+:root[data-ui-style="classic"] .rail-brand-name {
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  color: var(--muted);
+}
+:root[data-ui-style="classic"] .rail-header-action-btn {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  color: var(--muted);
+}
+:root[data-ui-style="classic"] .rail-top-actions { gap: 4px; }
+:root[data-ui-style="classic"] .rail-bot-list {
+  padding: 8px 0 22px;
+  gap: 6px;
+}
+/* bot-taste row: airy 64px pitch with 8px side inset, 5px title-to-preview gap, and 12px right breathing room. */
+:root[data-ui-style="classic"] .rail-bot-row,
+:root[data-ui-style="classic"] .rail-room-row,
+:root[data-ui-style="classic"] .rail-skeleton-row {
+  height: 64px;
+  border-radius: 12px;
+}
+:root[data-ui-style="classic"] .sidebar-container.is-rail:not(:hover):not(.is-hovered) .sidebar:not(:hover):not(.is-expanded):not(.is-menu-open) .rail-bot-row,
+:root[data-ui-style="classic"] .sidebar-container.is-rail:not(:hover):not(.is-hovered) .sidebar:not(:hover):not(.is-expanded):not(.is-menu-open) .rail-room-row {
+  height: 64px;
+  border-radius: 12px;
+}
+:root[data-ui-style="classic"] .rail-bot-info,
+:root[data-ui-style="classic"] .rail-room-info {
+  gap: 5px;
+  padding: 0 12px 0 6px;
+}
+:root[data-ui-style="classic"] .rail-bot-name,
+:root[data-ui-style="classic"] .rail-room-name { font-size: var(--fs-md); line-height: 20px; font-weight: 600; }
+/* bot-taste row: 15/20 name over a 13/18 one-line summary. */
+:root[data-ui-style="classic"] .rail-bot-preview,
+:root[data-ui-style="classic"] .rail-room-preview { font-size: 13px; line-height: 18px; }
+/* --faint measured 4.38:1 on the grey rail at 12px; the summary's --muted clears 4.5 in both themes. */
+:root[data-ui-style="classic"] .rail-bot-time { font-size: 12px; line-height: 16px; color: var(--muted); }
+:root[data-ui-style="classic"] .rail-footer {
+  height: 62px;
+  padding: 4px 12px 10px;
+}
+:root[data-ui-style="classic"] .rail-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -22px;
+  height: 22px;
+  background: linear-gradient(to bottom, transparent, var(--rail));
+  pointer-events: none;
+  z-index: 1;
+}
+:root[data-ui-style="classic"] .rail-footer-user-row {
+  position: relative;
+  z-index: 2;
+  gap: 8px;
+}
+/* 12px left padding + 40px round button aligns the avatar centre at 32px in both collapsed (64px) and expanded rails. */
+:root[data-ui-style="classic"] .rail-user-profile-btn {
+  flex: none;
+  width: 40px;
+  min-width: 40px;
+  max-width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+}
+:root[data-ui-style="classic"] .sidebar-container.is-rail:not(:hover):not(.is-hovered) .sidebar:not(:hover):not(.is-expanded):not(.is-menu-open) .rail-user-profile-btn {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+}
+:root[data-ui-style="classic"] .rail-user-profile-btn .rail-slot-avatar {
+  width: 36px;
+  min-width: 36px;
+  max-width: 36px;
+  height: 36px;
+  margin: 0;
+}
+:root[data-ui-style="classic"] .rail-user-profile-btn .ui-avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+}
+:root[data-ui-style="classic"] .rail-connect-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  visibility: hidden;
+  pointer-events: none;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+:root[data-ui-style="classic"] .sidebar-container:not(.is-rail) .rail-connect-btn,
+:root[data-ui-style="classic"] .sidebar-container.is-pinned .rail-connect-btn,
+:root[data-ui-style="classic"] .sidebar-container.is-hovered .rail-connect-btn,
+:root[data-ui-style="classic"] .sidebar:is(.is-expanded, .is-menu-open) .rail-connect-btn {
+  visibility: visible;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  :root[data-ui-style="classic"] .rail-connect-btn:hover {
+    background: var(--surface-raised);
+    border-color: var(--line-strong);
+    box-shadow: var(--card-shadow);
+  }
+  :root[data-ui-style="classic"] .rail-header-action-btn:hover {
+    background: var(--hover);
+    color: var(--ink);
+  }
+}
+@media (max-width: 768px) {
+  /* On a phone the list is the whole screen and the brand pin toggle does nothing: only 搜索 and 新建 stay. */
+  :root[data-ui-style="classic"] .rail-brand {
+    display: none;
+  }
+  /* The phone list header floats over the list (chat.css, "Mobile list header"). The list padding
+     above outweighs that rule's 64px clearance, so the first chat sat under the brand, 搜索 and 新建. */
+  :root[data-ui-style="classic"] .sidebar > .rail-bot-list {
+    padding-top: 64px;
+  }
+  :root[data-ui-style="classic"] .rail-bot-row,
+  :root[data-ui-style="classic"] .rail-room-row {
+    height: 72px;
+    min-height: 72px;
+    margin-block: 0;
+    border-radius: 14px;
+  }
+  :root[data-ui-style="classic"] .rail-bot-name,
+  :root[data-ui-style="classic"] .rail-room-name { font-size: 16px; }
+  :root[data-ui-style="classic"] .rail-bot-preview,
+  :root[data-ui-style="classic"] .rail-room-preview { font-size: 14px; line-height: 20px; }
+  :root[data-ui-style="classic"] .rail-bot-time { font-size: 12px; }
+  :root[data-ui-style="classic"] .rail-slot-avatar {
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    height: 44px;
+    margin-right: 12px;
+  }
+  :root[data-ui-style="classic"] .rail-bot-avatar-wrap,
+  :root[data-ui-style="classic"] .rail-room-avatar-wrap,
+  :root[data-ui-style="classic"] .rail-bot-avatar-wrap .bot-mascot {
+    width: 44px;
+    height: 44px;
+  }
+  /* 36px circles; 8px apart so each one's 44px tap collar (classic-workbench.css, 12) stays its own. */
+  :root[data-ui-style="classic"] .rail-header-action-btn {
+    width: 36px;
+    height: 36px;
+  }
+  :root[data-ui-style="classic"] .rail-top-actions {
+    gap: 8px;
+  }
+  /* The avatar clips its own collar (overflow: hidden keeps the face round), so on a phone it is the
+     44px tap target itself, as tall as 连接应用 beside it. */
+  :root[data-ui-style="classic"] .rail-user-profile-btn {
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    height: 44px;
+  }
+  :root[data-ui-style="classic"] .rail-footer {
+    height: auto;
+    padding-inline: 16px;
+  }
+  :root[data-ui-style="classic"] .rail-connect-btn {
+    height: 44px;
+    margin-right: 0;
+    visibility: visible;
+    background: var(--surface);
+  }
+  /* The chat page closes the list (opacity 0, hidden). The rules above force this button back to
+     visible, which left an unseen 连接应用 under the chat's composer that opened the dialog on tap. */
+  :root[data-ui-style="classic"] .sidebar.is-mobile-closed .rail-connect-btn {
+    visibility: hidden;
+  }
+}

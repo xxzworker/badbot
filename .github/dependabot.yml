@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # Workflow actions: CI on the pull request shows whether a major bump is safe.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  # pi is pinned exactly and upgraded by hand (docs/extending.md); everything else gets weekly grouped updates.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "@earendil-works/*"
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

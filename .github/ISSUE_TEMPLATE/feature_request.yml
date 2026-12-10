@@ -1,0 +1,34 @@
+name: 功能建议
+description: 提议一个能改善自托管体验的功能
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先搜索已有 issue，并说明这个功能解决的实际问题。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题
+      description: 谁遇到了什么问题？当前的替代方案是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 描述你希望 BadBot 如何工作；如果有界面变化，请附草图或截图。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选方案
+      description: 你考虑过哪些其他方案？
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充信息
+      description: 相关部署方式、约束或链接；不要提交密钥和私人数据。

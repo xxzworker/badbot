@@ -1,0 +1,12 @@
+packages:
+  - "packages/*"
+  - "tests/e2e"
+  - "tests/chaos"
+allowBuilds:
+  '@google/genai': false
+  electron-winstaller: true
+  esbuild: true
+  protobufjs: false
+overrides:
+  undici@8: 8.12.4
+  tinypool: 2.2.0

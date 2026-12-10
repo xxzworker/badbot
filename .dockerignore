@@ -1,0 +1,28 @@
+**/node_modules
+**/dist
+**/*.test.ts
+**/*.spec.ts
+# Data dirs at any depth: `pnpm start` keeps its data in packages/server/data (database, secrets.json,
+# ssh keys, sessions), and a bare `data` here only matched the context root, so it was copied into
+# the image. Same for env files and keys anywhere in the tree.
+**/data
+**/data-dev
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/secrets.json
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/test-results
+packages/website
+.git
+.github
+docs
+tests
+**/*.log
+.DS_Store
+packages/cli
+packages/desktop
+*.tgz

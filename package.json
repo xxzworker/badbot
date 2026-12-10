@@ -1,0 +1,31 @@
+{
+  "name": "pibot",
+  "private": true,
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "postbuild:assets": "node scripts/postbuild-assets.mjs",
+    "coverage": "pnpm --filter @pibot/core build && pnpm --filter @pibot/core exec vitest run --coverage && pnpm --filter @pibot/server build && pnpm --filter @pibot/server exec vitest run --coverage",
+    "test": "pnpm -r --filter '!@pibot/chaos' test",
+    "typecheck": "pnpm --filter @pibot/core build && pnpm -r typecheck",
+    "dev": "pnpm --parallel --filter @pibot/server --filter @pibot/web dev",
+    "start": "pnpm --filter @pibot/server start",
+    "restart": "bash scripts/restart.sh",
+    "desktop": "pnpm build && pnpm --filter @pibot/desktop dev",
+    "android:build": "cd packages/android && ./gradlew --no-daemon assembleDebug",
+    "admin": "pnpm --silent --filter @pibot/server admin",
+    "e2e": "PIBOT_DEV_SCENARIOS=1 pnpm build && pnpm --filter @pibot/e2e e2e",
+    "test:chaos": "pnpm build && pnpm --filter @pibot/chaos test",
+    "budgets": "node scripts/budgets.mjs",
+    "licenses": "node scripts/licenses.mjs",
+    "pack:cli": "pnpm build && pnpm --filter ./packages/cli build && node packages/cli/pack.mjs"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "3.2.7"
+  }
+}

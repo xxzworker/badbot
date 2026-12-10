@@ -1,0 +1,107 @@
+{
+  "name": "@pibot/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xxzcode/badbot.git",
+    "directory": "packages/desktop"
+  },
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "pnpm --filter @pibot/server exec tsc -p ../desktop/tsconfig.json && cp src/chooser.html src/trayTemplate.png src/trayTemplate@2x.png src/tray.png src/tray@2x.png dist/",
+    "typecheck": "pnpm --filter @pibot/server exec tsc -p ../desktop/tsconfig.json --noEmit",
+    "test": "../server/node_modules/.bin/vitest run --root . --dir src config.test.ts server.test.ts updater.test.ts",
+    "dev": "pnpm --filter @pibot/server build && pnpm --filter @pibot/web build && pnpm run build && electron dist/main.js",
+    "stage-runtime": "node scripts/stage-runtime.mjs",
+    "stage-runtime:win": "pnpm run stage-runtime",
+    "dist": "pnpm --filter @pibot/core build && pnpm --filter @pibot/server build && pnpm --filter @pibot/web build && pnpm run build && pnpm run stage-runtime && electron-builder --publish never",
+    "dist:win": "pnpm --filter @pibot/core build && pnpm --filter @pibot/server build && pnpm --filter @pibot/web build && pnpm run build && pnpm run stage-runtime:win && electron-builder --win --x64 --publish never",
+    "dist:release": "pnpm --filter @pibot/core build && pnpm --filter @pibot/server build && pnpm --filter @pibot/web build && pnpm run build && pnpm run stage-runtime && electron-builder --publish always",
+    "dist:release:win": "pnpm --filter @pibot/core build && pnpm --filter @pibot/server build && pnpm --filter @pibot/web build && pnpm run build && pnpm run stage-runtime:win && electron-builder --win --x64 --publish always",
+    "dist:release:linux": "pnpm --filter @pibot/core build && pnpm --filter @pibot/server build && pnpm --filter @pibot/web build && pnpm run build && pnpm run stage-runtime && electron-builder --linux --x64 --publish always"
+  },
+  "devDependencies": {
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "cc.badbot.desktop",
+    "productName": "BadBot",
+    "asar": true,
+    "compression": "maximum",
+    "electronLanguages": [
+      "zh_CN",
+      "en"
+    ],
+    "afterPack": "./after-pack.cjs",
+    "files": [
+      "dist/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": ".desktop-staging/server",
+        "to": "pibot/server"
+      },
+      {
+        "from": ".desktop-staging/web",
+        "to": "pibot/web"
+      },
+      {
+        "from": "../../THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      }
+    ],
+    "mac": {
+      "icon": "build-resources/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "hardenedRuntime": false,
+      "entitlements": "build-resources/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "用于语音输入"
+      },
+      "notarize": false
+    },
+    "win": {
+      "icon": "build-resources/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "icon": "build-resources/icon.png",
+      "target": [
+        "AppImage"
+      ]
+    },
+    "directories": {
+      "output": "release"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "xxzcode",
+      "repo": "badbot"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  }
+}

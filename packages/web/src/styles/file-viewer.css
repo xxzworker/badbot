@@ -1,0 +1,642 @@
+/* ==========================================================================
+   Shared Calm File Viewer Chrome (LightBox + DocumentModal)
+   ========================================================================== */
+.file-viewer-head {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: calc(8px + var(--titlebar-inset, 0px)) 16px 8px;
+  background: rgba(18, 18, 20, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.file-viewer-identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+}
+
+.file-viewer-title {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-viewer-meta {
+  font-size: var(--fs-xs);
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.62);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.file-viewer-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.94);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.file-viewer-action:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.file-viewer-close .ui-icon-btn {
+  width: 32px;
+  height: 32px;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  .file-viewer-action:hover:not(:disabled),
+  .file-viewer-close .ui-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+  }
+}
+
+/* ==========================================================================
+   Image LightBox
+   ========================================================================== */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  /* a picture is looked at on black, whatever the theme; the chat behind would only distract.
+     LightBox.tsx lowers --lightbox-backdrop as the picture is pulled away to close it. */
+  background-color: rgb(0 0 0 / calc(0.9 * var(--lightbox-backdrop, 1)));
+  /* the pictures either side wait just off screen */
+  overflow: hidden;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  /* LightBox.tsx handles every gesture in here; the page behind must not scroll or zoom */
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+.lightbox-content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 0;
+  flex: 0 1 auto;
+}
+
+.lightbox-content img {
+  display: block;
+  max-width: min(90vw, calc(100vw - 144px));
+  max-height: calc(100dvh - 104px - var(--titlebar-inset, 0px));
+  width: auto;
+  height: auto;
+  border-radius: var(--r-sm);
+  transform-origin: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.lightbox-content img.is-zoomed {
+  cursor: grab;
+}
+.lightbox-content img.lightbox-neighbour {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+/* let go, a picture springs back inside its limits, glides to a stop or slides over to the next one */
+.lightbox-overlay.is-settling,
+.lightbox-overlay.is-settling .lightbox-content img {
+  transition: transform 300ms var(--ease-spring), background-color 300ms var(--ease-spring);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-overlay.is-settling,
+  .lightbox-overlay.is-settling .lightbox-content img {
+    transition-duration: 1ms;
+  }
+}
+/* a zoomed picture grows over its own controls; they stay on top */
+.lightbox-head,
+.lightbox-nav,
+.lightbox-actions {
+  z-index: 12;
+}
+
+.lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.56);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+@media (hover: hover) {
+  .lightbox-nav:hover {
+    background: rgba(0, 0, 0, 0.78);
+    transform: translateY(-50%) scale(1.06);
+  }
+}
+
+.lightbox-nav:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.lightbox-nav-prev {
+  left: -56px;
+}
+
+.lightbox-nav-next {
+  right: -56px;
+}
+
+@media (max-width: 768px) {
+  .lightbox-content {
+    padding: 16px;
+  }
+  .lightbox-content img {
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 120px - var(--titlebar-inset, 0px));
+  }
+  .lightbox-nav-prev {
+    left: 8px;
+  }
+  .lightbox-nav-next {
+    right: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .file-viewer-head {
+    min-height: 52px;
+    padding: calc(8px + max(var(--titlebar-inset, 0px), env(safe-area-inset-top, 0px))) 12px 8px;
+  }
+  .file-viewer-close .ui-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .lightbox-actions {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
+  }
+  .lightbox-action {
+    min-height: 36px;
+    padding: 0 12px;
+  }
+  .lightbox-content img {
+    max-height: calc(100dvh - 136px - var(--titlebar-inset, 0px));
+  }
+}
+
+/* A phone shows the picture edge to edge on black and flips it with a swipe, not arrows. */
+@media (hover: none) and (max-width: 768px) {
+  .lightbox-overlay {
+    background-color: rgb(0 0 0 / var(--lightbox-backdrop, 1));
+  }
+  .lightbox-content {
+    padding: 12px 0 calc(60px + env(safe-area-inset-bottom, 0px));
+  }
+  .lightbox-content img {
+    max-width: 100vw;
+    max-height: calc(100dvh - 136px - var(--titlebar-inset, 0px));
+    border-radius: 0;
+  }
+  .lightbox-nav {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Document Modal (Unified Calm File Viewer)
+   ========================================================================== */
+.document-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  z-index: 100;
+}
+
+.document-modal:not([open]) {
+  display: none;
+}
+
+.document-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.document-modal[open] .document-modal__panel {
+  animation: ui-pop var(--dur, 160ms) var(--ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.document-modal__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.document-modal__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.document-modal__body--pdf {
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+}
+
+.document-modal-pdf-stage {
+  width: min(100%, 940px);
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background-color: #202124;
+  box-shadow: var(--shadow-modal);
+}
+
+.document-modal-pdf {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.document-modal-sheet {
+  width: min(100%, 840px);
+  margin: 0 auto;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.document-modal-sheet--markdown {
+  padding: 32px 36px;
+}
+
+.document-modal-sheet--markdown:has(.document-modal-truncated) {
+  padding-bottom: 0;
+}
+
+.document-modal-sheet--markdown:has(.document-modal-truncated) .document-modal-truncated {
+  margin: 24px -36px 0;
+}
+
+.document-modal-sheet--code {
+  width: min(100%, 940px);
+}
+
+.document-modal-markdown {
+  max-width: 100%;
+}
+
+.document-modal-code {
+  display: flex;
+  align-items: stretch;
+  font-family: var(--font-mono, monospace);
+  font-size: 13.5px;
+  line-height: 21px;
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.document-modal-code-gutter {
+  flex-shrink: 0;
+  padding: 16px 12px;
+  background-color: var(--surface-sunken);
+  border-right: 1px solid var(--line);
+  user-select: none;
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 21px;
+}
+
+.document-modal-line-number {
+  min-width: 2.2em;
+  line-height: 21px;
+}
+
+.document-modal-code-content {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 21px;
+}
+
+.document-modal-code-content code {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.document-modal-truncated {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background-color: var(--surface-sunken);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.document-modal-truncated-link {
+  color: var(--accent-ink);
+  font-weight: 500;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .document-modal-truncated-link:hover {
+    text-decoration: underline;
+  }
+}
+
+.document-modal-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  gap: 14px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.document-modal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  width: min(100%, 380px);
+  padding: 32px 24px;
+  gap: 10px;
+  text-align: center;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow-modal);
+  box-sizing: border-box;
+}
+
+.document-modal-card-icon {
+  color: var(--accent-ink);
+  margin-bottom: 4px;
+}
+
+.document-modal-card-title {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.document-modal-card-meta {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.document-modal-card-desc,
+.document-modal-unsupported-msg {
+  margin: 4px 0 8px;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.document-modal-error-icon {
+  color: var(--danger);
+}
+
+.document-modal-error-msg {
+  max-width: 340px;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  margin: 0;
+}
+
+.document-modal-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.document-modal-primary-btn,
+.document-modal-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.document-modal-primary-btn {
+  border: none;
+  background-color: var(--accent-fill);
+  color: #ffffff;
+}
+
+.document-modal-secondary-btn {
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .document-modal-primary-btn:hover {
+    filter: brightness(1.08);
+  }
+  .document-modal-secondary-btn:hover {
+    background-color: var(--hover);
+  }
+}
+
+@media (max-width: 640px) {
+  .document-modal__head .file-viewer-action span {
+    display: none;
+  }
+  .document-modal__head .file-viewer-action {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+  .document-modal__body {
+    padding: 0;
+    background-color: var(--surface);
+  }
+  .document-modal__body:has(.document-modal-card),
+  .document-modal__body:has(.document-modal-loading) {
+    padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    background-color: transparent;
+  }
+  .document-modal__body--pdf {
+    padding: 0;
+  }
+  .document-modal-pdf-stage {
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .document-modal-sheet {
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 100%;
+  }
+  .document-modal-sheet--markdown {
+    padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  .document-modal-sheet--markdown:has(.document-modal-truncated) {
+    padding-bottom: 0;
+  }
+  .document-modal-sheet--markdown:has(.document-modal-truncated) .document-modal-truncated {
+    margin: 20px -16px 0;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  .document-modal-code,
+  .document-modal-code-gutter,
+  .document-modal-line-number,
+  .document-modal-code-content {
+    line-height: 20px;
+  }
+  .document-modal-code {
+    font-size: 13px;
+  }
+  .document-modal-code-gutter {
+    padding: 14px 10px;
+  }
+  .document-modal-code-content {
+    padding: 14px 14px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+}
+

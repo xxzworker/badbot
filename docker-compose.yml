@@ -1,0 +1,32 @@
+# pibot behind a reverse proxy on the same host (Caddy/nginx -> 127.0.0.1:8787).
+# First run:  docker compose up -d && docker compose exec pibot node packages/server/dist/admin.js set-password
+services:
+  pibot:
+    build:
+      context: .
+      args:
+        PIBOT_VERSION: ${PIBOT_VERSION:-}
+        # WITH_BROWSER=1 in .env adds Chromium, Xvfb and x11vnc: the browser helper and its live screen.
+        WITH_BROWSER: ${WITH_BROWSER:-0}
+    # PIBOT_IMAGE picks another tag, e.g. the one kept from before an upgrade to roll back to.
+    image: ${PIBOT_IMAGE:-pibot:latest}
+    restart: unless-stopped
+    ports:
+      # loopback only: put HTTPS in front of it (docs/deploy.md). Use "8787:8787" only on a trusted LAN.
+      - "127.0.0.1:${PIBOT_PORT_BIND:-8787}:8787"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # reminders given as "YYYY-MM-DD HH:MM" are read in this zone
+      TZ: ${TZ:-Asia/Shanghai}
+      PIBOT_DATA_DIR: /data
+      PIBOT_WORKSPACE: /data/workspace
+      # the host proxy reaches the container from the Docker bridge, not loopback
+      PIBOT_TRUST_PROXY: ${PIBOT_TRUST_PROXY:-127.0.0.1,172.16.0.0/12}
+    volumes:
+      - pibot-data:/data
+      # Optional: mount a host project as the bot workspace (overrides /data/workspace in the volume).
+      # - /home/dev/code/myproject:/data/workspace
+volumes:
+  pibot-data:

@@ -1,0 +1,9 @@
+<resources>
+    <color name="badbot_surface">#0F151B</color>
+    <color name="badbot_field">#1C242C</color>
+    <color name="badbot_line">#1FFFFFFF</color>
+    <color name="badbot_text">#FFFFFF</color>
+    <color name="badbot_muted">#9AA4AE</color>
+    <color name="badbot_error">#FF8273</color>
+    <color name="badbot_accent">#1A73D9</color>
+</resources>

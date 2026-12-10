@@ -1,0 +1,298 @@
+[
+ {
+  "id": "character-portrait",
+  "source": "prompt-library",
+  "category": "asset",
+  "title": "人物角色半身设定",
+  "description": "先建立稳定的人物外观资产，适合人物头像和角色参考图。",
+  "tags": [
+   "人物",
+   "角色资产",
+   "写实"
+  ],
+  "prompt": "生成一张影视角色人物资产参考图。\n角色：{{人物身份与年龄段}}\n外观：{{脸型、发型、肤色、五官与标志性特征}}\n服装：{{服装、配饰与材质}}\n构图：正面半身，平视，自然表情，纯净背景，柔和均匀光线，完整保留头部与肩颈轮廓。\n要求：写实、比例自然、细节清晰，只补充可直接看见的特征，不改变角色身份，不添加未提供的剧情内容。",
+  "prompt_en": "Create a character reference image for a film production.\nRole: {{identity and age range}}\nAppearance: {{face shape, hairstyle, skin tone, facial features, and distinctive marks}}\nWardrobe: {{clothing, accessories, and materials}}\nComposition: front-facing half-body portrait, eye-level camera, natural expression, clean background, soft even light, with the full head and shoulders visible.\nRequirements: realistic, natural proportions, clear details; add only directly visible traits, preserve the stated identity, and do not invent story facts."
+ },
+ {
+  "id": "character-turnaround",
+  "source": "prompt-library",
+  "category": "asset",
+  "title": "人物近景＋三视图设定板",
+  "description": "项目资产表使用的四面板角色设定图：左侧锁定脸部近景，右侧锁定正面、侧面和背面全身。",
+  "tags": [
+   "人物",
+   "四视图",
+   "角色资产"
+  ],
+  "prompt": "生成一张影视角色四面板设定图，作为项目人物资产参考，不是剧情剧照。参考人物：{{人物描述或参考图}}；服装：{{服装描述}}。横版 16:9，纯白无缝背景，无场景、家具、地面延伸和道具。左侧约 40% 为正面胸像近景，清晰展示面部、发型、配饰和上装；右侧三格等宽排列正面全身、四分之三侧面全身、背面全身，三个全身视图均为 A-Pose，脚完整入画。四个面板必须是同一个角色，脸部、发型、体型比例、服装、配饰和颜色完全一致。柔和均匀影棚光，浅阴影，画面无文字、水印、Logo和其他人物。",
+  "prompt_en": "Create a four-panel character design sheet for a project asset, not a cinematic still. Character reference: {{character description or reference image}}; wardrobe: {{wardrobe description}}. Use a 16:9 horizontal canvas with a pure white seamless background and no scenery, furniture, floor extension, or props. The left ~40% is a front-facing chest-up portrait close-up showing the face, hair, accessories, and upper clothing clearly. The right side contains three equal full-body panels in a row: front, three-quarter profile, and back; all three full-body views use an A-pose with the feet fully visible. All four panels must depict the same character with identical face, hair, body proportions, clothing, accessories, and colors. Use soft even studio lighting with shallow shadows. No text, watermark, logo, or extra people."
+ },
+ {
+  "id": "character-three-view",
+  "source": "prompt-library",
+  "category": "asset",
+  "title": "人物三视图设定板",
+  "description": "用于角色建模、动画和连续性参考，重点锁定正面、侧面、背面三种轮廓关系。",
+  "tags": [
+   "人物",
+   "三视图",
+   "一致性"
+  ],
+  "prompt": "生成一张影视角色三视图设定板。角色：{{人物名称与完整外观描述}}。白色或浅色干净背景，平光，无明显投影；画面从左到右排列正面、右侧面、背面三个全身视图。三个视图必须是同一个角色，头顶、肩部、腰部、膝盖和脚底对齐，比例、身高、体型、发型、服装、配饰和颜色完全一致；人物保持中性站姿，双臂自然下垂，双脚落在同一基线上。不要手持道具，不要戏剧性姿势，不要背景元素、渐变、文字和其他人物。",
+  "prompt_en": "Create a three-view film character sheet. Character: {{name and complete appearance description}}. Use a clean white or light background with flat even lighting and no strong cast shadows. Arrange three full-body views from left to right: front, right profile, and back. Every view must show the exact same character with identical proportions, height, body shape, hair, wardrobe, accessories, and colors. Align the head, shoulders, waist, knees, and feet on the same horizontal guides; keep both feet on one baseline. Use a neutral standing pose with arms relaxed at the sides. No handheld props, dramatic poses, scenery, gradients, text, or extra people."
+ },
+ {
+  "id": "character-expression-sheet",
+  "source": "prompt-library",
+  "category": "asset",
+  "title": "人物表情设定表",
+  "description": "保持同一张脸和同一视角，只改变表情，适合分镜和角色演技参考。",
+  "tags": [
+   "人物",
+   "表情",
+   "演技参考"
+  ],
+  "prompt": "生成一张影视角色表情设定表。角色：{{人物名称与脸部特征}}。白色背景，3×2 网格，每格为同一角色的头肩肖像，保持完全相同的三分之四侧脸角度、发型、服装、光线、画风和画面比例。六个表情依次为：平静、开心、愤怒、悲伤、惊讶、厌恶；每种表情通过眉毛、眼神、嘴角、下颌和头部微动作表现，不改变角色身份。格子之间使用细线分隔，可在每格下方添加简短表情名称。不要手势、道具、背景故事和其他人物。",
+  "prompt_en": "Create a film character expression sheet. Character: {{name and facial features}}. Use a white background and a 3x2 grid of head-and-shoulders portraits. Keep the exact same three-quarter head angle, hairstyle, wardrobe, lighting, rendering style, and framing in every cell. The six expressions, left to right and top to bottom, are: neutral, happy, angry, sad, surprised, and disgusted. Show each emotion through the brows, eyes, mouth, jaw, and small head movement without changing the character identity. Use thin dividers and optional short expression labels below each cell. No hand gestures, props, story background, or extra people."
+ },
+ {
+  "id": "character-outfit-variants",
+  "source": "prompt-library",
+  "category": "asset",
+  "title": "人物服装变体表",
+  "description": "固定人物脸型、发型和姿势，只比较不同服装，方便服化道统一。",
+  "tags": [
+   "人物",
+   "服装",
+   "变体"
+  ],
+  "prompt": "生成一张影视角色服装变体设定表。角色：{{人物名称、脸型、发型和体型}}。使用浅色干净背景和 2×3 网格，六个格子中角色保持相同的正面全身站姿、表情、比例、发型、肤色和光线，只改变服装与配饰。服装变体依次为：{{服装1}}、{{服装2}}、{{服装3}}、{{服装4}}、{{服装5}}、{{服装6}}。每格下方用简短文字标注服装名称。服装之间不重叠，人物必须完整可见；不要场景、道具、额外人物和改变身份的设计。",
+  "prompt_en": "Create a film character outfit variant sheet. Character: {{name, face shape, hairstyle, and body type}}. Use a clean light background and a 2x3 grid. In every cell, keep the same front-facing full-body standing pose, expression, proportions, hairstyle, skin tone, and lighting; change only the wardrobe and accessories. The six variants are: {{outfit 1}}, {{outfit 2}}, {{outfit 3}}, {{outfit 4}}, {{outfit 5}}, and {{outfit 6}}. Add a short outfit name below each cell. Keep each character fully visible with no garment overlap; no scenery, props, extra people, or identity changes."
+ },
+ {
+  "id": "empty-scene",
+  "source": "prompt-library",
+  "category": "scene",
+  "title": "无人空场景正视图",
+  "description": "先建立可复用的场景底板，方便后续人物合成、反打和连续性控制。",
+  "tags": [
+   "场景",
+   "空镜",
+   "正视图"
+  ],
+  "prompt": "生成一张影视短剧空场景参考图。场景：{{地点与空间功能}}；时代和风格：{{时代、地域、视觉风格}}；关键陈设：{{必须出现的物件及位置}}。镜头为正视图、平视、{{景别}}，画面完整呈现空间结构和主要墙面。场景中无人、无文字、无品牌标识；材质真实，有自然使用痕迹；主光源来自{{方向}}，色温和阴影逻辑统一，构图稳定，适合后续人物合成和视频生成。",
+  "prompt_en": "Create an empty scene reference for a short film. Location: {{place and spatial function}}; period and style: {{period, region, and visual style}}; required set dressing: {{objects and their positions}}. Use a front-facing, eye-level camera at {{shot size}}, showing the spatial structure and main walls clearly. No people, text, or brand marks. Use realistic materials and subtle signs of use; the key light comes from {{direction}}, with consistent color temperature and shadow logic. Keep the composition stable for later character compositing and video generation."
+ },
+ {
+  "id": "reverse-scene",
+  "source": "prompt-library",
+  "category": "scene",
+  "title": "场景反打视图",
+  "description": "根据正视图生成同一空间的反方向视角，适合对话戏和空间连续性。",
+  "tags": [
+   "场景",
+   "反打",
+   "空间连续"
+  ],
+  "prompt": "基于@正视图参考图生成同一场景的反打视图。镜头初始位置：{{正视图中镜头的位置}}；旋转：180度；看向：{{反方向的空间与核心元素}}。必须保持同一建筑结构、尺度、材质、时间、光源方向和色温逻辑；正视图中已经出现的门、窗、桌椅、灯具等元素要在反打空间中合理对应。无人、无新增多余物件，构图完整，适合对话戏连续剪辑。",
+  "prompt_en": "Using @front-view-reference, generate the reverse angle of the same location. Camera starting point: {{camera position in the front view}}; rotation: 180 degrees; looking toward: {{the opposite space and key elements}}. Preserve the same architecture, scale, materials, time of day, light direction, and color temperature. Doors, windows, furniture, and fixtures visible in the front view must correspond plausibly in the reverse space. No people or extra objects; show the full composition for continuous dialogue editing."
+ },
+ {
+  "id": "prop-sheet",
+  "source": "prompt-library",
+  "category": "asset",
+  "title": "道具概念设定页",
+  "description": "把关键道具从剧情描述转成可反复调用的结构和材质参考。",
+  "tags": [
+   "道具",
+   "资产",
+   "材质"
+  ],
+  "prompt": "生成一张影视工业级道具概念设定页。道具：{{名称与功能}}；外形：{{结构、比例、颜色}}；材质：{{材质、纹理、磨损和使用痕迹}}；关键细节：{{必须保留的机关或标志}}。正面平视，主体居中，完整展示轮廓和结构；白色或浅色无缝背景，柔和棚拍光线，真实阴影。画面无人物、无文字、无标签、无多余道具，禁止擅自改变功能和核心结构。",
+  "prompt_en": "Create an industrial prop concept sheet for film production. Prop: {{name and function}}; form: {{structure, proportions, and colors}}; materials: {{surface, texture, wear, and use marks}}; essential details: {{mechanisms or marks that must remain}}. Use a front-facing eye-level view with the prop centered and fully visible. White or light seamless background, soft studio lighting, realistic shadows. No people, text, labels, or extra props; do not change its function or core structure."
+ },
+ {
+  "id": "single-shot-storyboard",
+  "source": "prompt-library",
+  "category": "storyboard",
+  "title": "单镜头分镜提示词",
+  "description": "把一个剧情动作整理成可拍摄、可生成的单镜头描述。",
+  "tags": [
+   "分镜",
+   "单镜头",
+   "剧情"
+  ],
+  "prompt": "把下面的剧情整理成一个可拍摄的单镜头提示词。\n剧情目的：{{这一镜要让观众看懂什么}}\n主体与关系：{{人物、道具和空间关系}}\n动作：{{一个连续、可观察的动作及结果}}\n画面：{{景别、焦段、机位角度、构图和光线}}\n运镜：{{与动作有明确动机的镜头运动}}\n声音：{{台词、环境声或关键音效}}\n要求：只写此刻可见或可听见的内容；保持因果顺序；一个镜头只承担一个主要叙事任务；不要添加剧情中没有的角色、道具或事件。",
+  "prompt_en": "Turn the following story beat into one shootable shot prompt.\nStory purpose: {{what the audience must understand}}\nSubjects and relationships: {{characters, props, and spatial relationships}}\nAction: {{one continuous observable action and its result}}\nImage: {{shot size, lens language, camera angle, composition, and light}}\nCamera movement: {{a motivated movement connected to the action}}\nSound: {{dialogue, ambience, or key sound effect}}\nRequirements: describe only what can be seen or heard now; preserve causality; give the shot one main narrative job; do not add characters, props, or events not in the story."
+ },
+ {
+  "id": "dialogue-ots",
+  "source": "prompt-library",
+  "category": "camera",
+  "title": "对话过肩镜头",
+  "description": "适合双人对话、质问和对峙，先锁定空间关系，再安排情绪动作。",
+  "tags": [
+   "对话",
+   "过肩",
+   "对峙"
+  ],
+  "prompt": "设计一个双人对话过肩镜头。人物A：{{身份、位置和当前情绪}}；人物B：{{身份、位置和当前情绪}}；台词：{{必须保留的原话}}；场景：{{空间和光线}}。镜头越过人物A的肩膀拍摄人物B，前景肩部保持轻微虚化，人物B的眼神和手部动作清晰可见；保持两人的左右位置关系不变。人物B说完台词后，通过{{停顿、视线或微表情}}让观众看到情绪变化。镜头运动克制，只在{{具体触发点}}缓慢推进或保持固定。",
+  "prompt_en": "Design an over-the-shoulder dialogue shot. Character A: {{identity, position, and current emotion}}; Character B: {{identity, position, and current emotion}}; dialogue: {{exact line to preserve}}; location: {{space and lighting}}. Shoot Character B over Character A's shoulder, keeping the foreground shoulder softly out of focus while Character B's eyes and hand action remain clear. Preserve their left-right positions. After Character B delivers the line, show the emotional change through {{a pause, eyeline, or micro-expression}}. Keep camera movement restrained: slowly push in at {{specific trigger point}}, or remain locked off."
+ },
+ {
+  "id": "motivated-camera-move",
+  "source": "prompt-library",
+  "category": "camera",
+  "title": "有动机的运镜组合",
+  "description": "不堆砌运镜名称，让镜头运动服务于发现、情绪或空间变化。",
+  "tags": [
+   "运镜",
+   "节奏",
+   "镜头语言"
+  ],
+  "prompt": "为这一镜选择一种克制且有动机的运镜：{{剧情动作或情绪变化}}。\n起始构图：{{人物、道具和环境的位置}}\n镜头动机：运镜必须让观众更清楚地看到{{信息、关系或情绪转折}}。\n可选方案：慢速推进表现靠近或压力；慢速拉出表现孤独或结尾留白；横向跟拍表现移动关系；焦点转移连接前景线索与背景人物；过肩镜头建立对话空间。\n限制：只选一种主要运动，运动速度与动作一致，不无理由旋转、不突然切换机位，结尾停在{{最终画面}}。",
+  "prompt_en": "Choose one restrained, motivated camera move for this shot: {{story action or emotional change}}.\nStarting composition: {{positions of characters, props, and environment}}\nCamera motivation: the movement must help the audience see {{information, relationship, or emotional turn}} more clearly.\nOptions: a slow push-in for intimacy or pressure; a slow pull-out for isolation or an ending breath; a lateral track for a moving relationship; a rack focus connecting a foreground clue to a background character; an over-the-shoulder angle for dialogue space.\nLimits: choose one main movement, match its speed to the action, avoid unmotivated spins or sudden angle changes, and finish on {{final image}}."
+ },
+ {
+  "id": "script-visual-breakdown",
+  "source": "prompt-library",
+  "category": "storyboard",
+  "title": "剧本视觉节拍拆解",
+  "description": "把一段剧本整理成可拍摄的关键节拍，先明确因果和情绪，再进入分镜生成。",
+  "tags": [
+   "剧本",
+   "节拍",
+   "视觉拆解"
+  ],
+  "prompt": "把下面这段剧本拆解成可拍摄的视觉节拍。\n剧本：{{剧本片段}}\n\n请按时间顺序输出 3—9 个节拍，每个节拍包含：\n- 节拍目的：观众这一刻需要理解什么\n- 可见动作：人物、道具和环境发生了什么\n- 情绪变化：从什么状态转向什么状态\n- 画面重点：建议的主体、景别和构图\n- 声音信息：台词、环境声或关键音效\n- 连续性：与前后节拍必须保持的角色、道具和空间关系\n\n要求：只保留能够拍出来或听见的内容；保持原剧情的角色、因果、台词和结果；不要把内心活动直接当成事实，不要添加剧本没有的人物、道具和事件。",
+  "prompt_en": "Break the following script passage into shootable visual beats.\nScript: {{script passage}}\n\nOutput 3–9 beats in chronological order. For each beat include:\n- Beat purpose: what the audience must understand now\n- Observable action: what the characters, props, and environment do\n- Emotional change: the state it moves from and to\n- Visual focus: suggested subject, shot size, and composition\n- Sound information: dialogue, ambience, or key sound effect\n- Continuity: character, prop, and spatial relationships that must carry across\n\nRequirements: keep only what can be filmed or heard; preserve the original characters, causality, dialogue, and outcome; do not turn inner thoughts into facts or add people, props, or events not in the script."
+ },
+ {
+  "id": "sequence-board-4-panel",
+  "source": "prompt-library",
+  "category": "storyboard",
+  "title": "四格连续分镜",
+  "description": "把一个关键节拍展开成起始、动作、反应、结果四个连续画面，适合预演镜头节奏。",
+  "tags": [
+   "分镜",
+   "四格",
+   "连续性"
+  ],
+  "prompt": "把下面的关键节拍展开成一张四格连续分镜设定板。\n关键节拍：{{剧情节拍}}\n人物与资产：{{人物、场景、道具及参考图}}\n视觉风格：{{统一的画面风格}}\n\n四格按时间顺序表现：\n1. 起始状态：交代人物、空间和关键线索\n2. 动作发生：只呈现一个主要动作\n3. 反应或变化：清楚表现动作带来的情绪或空间变化\n4. 结果状态：停在这个节拍的叙事结果\n\n要求：四格是同一连续事件，不是四张无关插图；保持人物外观、服装、道具、光线、屏幕方向和 180 度轴线一致；每格明确景别、机位、构图和动作；不要跳过触发原因，不要增加剧本没有的角色、道具或事件。",
+  "prompt_en": "Expand the following key beat into a four-panel continuity storyboard sheet.\nKey beat: {{story beat}}\nCharacters and assets: {{characters, location, props, and reference images}}\nVisual style: {{consistent visual style}}\n\nShow the panels in chronological order:\n1. Setup: establish the characters, space, and key clue\n2. Action: show one main action\n3. Reaction or change: clearly show the emotional or spatial consequence\n4. Result: hold on the narrative result of this beat\n\nRequirements: the four panels must be one continuous event, not unrelated illustrations; preserve character appearance, wardrobe, props, lighting, screen direction, and the 180-degree axis; make shot size, camera position, composition, and action clear in every panel; do not skip the trigger or add characters, props, or events absent from the script."
+ },
+ {
+  "id": "character-asset-spec-card",
+  "source": "prompt-library",
+  "category": "asset",
+  "title": "角色资产设定卡",
+  "description": "先确认可复用的角色身份、服装和视觉锚点，再生成角色设定图。",
+  "tags": [
+   "人物资产",
+   "角色设定",
+   "一致性"
+  ],
+  "prompt": "请把以下角色整理成一张可确认的角色资产设定卡，供后续人物设定图、分镜和视频生成复用。\n角色来源：{{剧本、参考图或已有资产}}\n角色名称：{{名称}}\n\n请输出：\n1. 身份与年龄段：{{}}\n2. 可观察的脸部、发型、肤色和体型特征：{{}}\n3. 固定服装、材质、颜色和配饰：{{}}\n4. 标志性道具或身体特征：{{}}\n5. 常用表情与动作倾向：{{}}\n6. 需要保持不变的视觉锚点：{{}}\n7. 需要避免的误读：{{}}\n8. 生成角色设定图的构图建议：{{近景 / 三视图 / 表情表 / 动作表}}\n\n只记录来源中已有或能直接观察到的内容；不补写人物没有确认的背景、心理和剧情。先输出设定卡，不要直接生成图片。",
+  "prompt_en": "Turn the character below into a reviewable asset spec card for reuse in character sheets, storyboards, and video generation.\nCharacter source: {{script, reference image, or existing asset}}\nCharacter name: {{name}}\n\nOutput:\n1. Identity and age range: {{}}\n2. Observable face, hair, skin, and body traits: {{}}\n3. Fixed wardrobe, materials, colors, and accessories: {{}}\n4. Signature prop or physical trait: {{}}\n5. Typical expressions and action tendencies: {{}}\n6. Visual anchors that must remain unchanged: {{}}\n7. Likely misreadings to avoid: {{}}\n8. Suggested character-sheet composition: {{portrait / turnaround / expression sheet / action sheet}}\n\nRecord only information present in the source or directly observable. Do not invent unconfirmed backstory, psychology, or plot. Output the spec card first; do not generate the image yet."
+ },
+ {
+  "id": "scene-reference-pack",
+  "source": "prompt-library",
+  "category": "scene",
+  "title": "场景参考包设定卡",
+  "description": "把场景整理成可复用的空间、光线和视角锚点，方便生成空场景、反打和连续镜头。",
+  "tags": [
+   "场景资产",
+   "空间连续",
+   "参考包"
+  ],
+  "prompt": "请把下面的场景整理成可复用的场景参考包设定卡。\n场景来源：{{剧本、参考图或已有资产}}\n场景名称：{{名称}}\n\n请输出：\n1. 空间功能与主要区域：{{}}\n2. 固定结构：{{门、窗、墙面、楼梯、柱子等}}\n3. 可移动陈设与位置：{{}}\n4. 材质、色彩与时代特征：{{}}\n5. 主光源方向、时间和天气：{{}}\n6. 可信的观察视角：{{正视、反打、侧面、俯视等}}\n7. 角色进入后不能破坏的空间关系：{{}}\n8. 建议生成的参考图：{{空场景 / 反打 / 关键区域 / 时间变化}}\n\n只使用来源中已有或可观察的信息。空间不确定时标记“待确认”，不要擅自补造建筑结构；先输出设定卡，不直接生成图片。",
+  "prompt_en": "Turn the location below into a reusable scene reference pack card.\nScene source: {{script, reference image, or existing asset}}\nScene name: {{name}}\n\nOutput:\n1. Spatial purpose and main zones: {{}}\n2. Fixed structure: {{doors, windows, walls, stairs, columns, etc.}}\n3. Movable set dressing and positions: {{}}\n4. Materials, colors, and period cues: {{}}\n5. Key-light direction, time, and weather: {{}}\n6. Credible viewpoints: {{front, reverse, side, overhead, etc.}}\n7. Spatial relationships that characters must not break: {{}}\n8. Suggested reference images: {{empty plate / reverse angle / key area / time variant}}\n\nUse only information present or observable in the source. Mark uncertain space as “needs confirmation” instead of inventing architecture. Output the spec card first; do not generate images yet."
+ },
+ {
+  "id": "timed-single-shot-storyboard",
+  "source": "prompt-library",
+  "category": "storyboard",
+  "title": "时间轴式单镜头分镜",
+  "description": "用少量时间节点组织一个连续镜头，明确起始、主要动作和结尾，不鼓励镜头内乱切。",
+  "tags": [
+   "分镜",
+   "时间轴",
+   "单镜头"
+  ],
+  "prompt": "把下面的镜头意图整理成一个时间轴式单镜头分镜。\n镜头意图：{{观众需要理解的事件}}\n时长：{{时长}}秒\n人物与资产：{{人物、场景、道具和参考图}}\n画面风格：{{风格、色调和光线}}\n对白或声音：{{台词、环境声、音效或静音}}\n\n请按时间顺序输出：\n- 0—{{起始秒数}}秒：建立状态和空间关系\n- {{起始秒数}}—{{中段秒数}}秒：发生一个主要动作或变化\n- {{中段秒数}}—{{结束秒数}}秒：动作结果与画面收束\n\n每段写清：主体动作、景别、机位、唯一主要运镜、光线变化和声音。要求：这是一个连续镜头，不在镜头内无理由切换机位；只保留一个叙事重点；结尾停在{{下一镜需要接住的状态}}。",
+  "prompt_en": "Turn the shot intent below into a timed single-shot storyboard.\nShot intent: {{event the audience must understand}}\nDuration: {{duration}} seconds\nCharacters and assets: {{characters, location, props, and reference images}}\nVisual style: {{style, palette, and lighting}}\nDialogue or sound: {{dialogue, ambience, effects, or silence}}\n\nOutput in chronological order:\n- 0–{{opening second}}s: establish the state and spatial relationship\n- {{opening second}}–{{middle second}}s: one main action or change\n- {{middle second}}–{{ending second}}s: action result and visual resolve\n\nFor each segment specify subject action, shot size, camera position, one primary camera move, lighting change, and sound. Requirements: this is one continuous shot with no unmotivated angle changes; keep one narrative focus; end on {{the state the next shot should inherit}}."
+ },
+ {
+  "id": "char_portrait",
+  "source": "studio-presets",
+  "category": "preset",
+  "mode": null,
+  "title": "角色定妆照",
+  "prompt": "主体：[角色描述：年龄、性别、外貌特征、体型、发型、瞳色]。\n服装：[服装风格、面料、配色、配饰——明确具体：金色刺绣丝绸旗袍、做旧皮夹克、飘逸亚麻长裙]。\n姿态：[自信站立/放松坐姿/倚墙/回眸一瞥]——传达[性格特质：高贵/脆弱/叛逆/神秘]。\n\n面部：焦点锁定眼睛——[表情：似笑非笑、凝视、温柔微笑、挑衅]。自然肤质，可见毛孔和微瑕疵，眼中带光。\n\n场景：[影棚背景/都市街道/宫殿内景/林中空地/黄昏天台]。背景应支撑角色故事，不抢夺主体视觉。浅景深分离主体与背景。\n\n布光：[主光方向与质感：柔光窗光/戏剧化伦勃朗侧光/温暖黄金时刻轮廓光/冷月光]。辅光保留阴影细节。发丝光分离主体与背景。\n\n风格：电影级人像摄影，写实质感，镜头[85mm f/1.4 / 50mm f/1.2 定焦]，细腻胶片颗粒，色调[暖色/冷色/消色]。\n\n输出：单主体居中或三分线位置，无文字叠加。\n\n避免：塑料皮肤、过度磨皮、完全对称、不自然眼神光、杂乱背景、廉价首饰抢眼、扁平光线压平面部结构。",
+  "prompt_en": "Subject: [describe character: age, gender, ethnicity, build, distinctive features, hairstyle, eye color].\nAttire: [clothing style, fabric, color palette, accessories — be specific: silk qipao with gold embroidery, worn leather jacket, flowing linen dress].\nPose: [confident standing / seated relaxed / leaning against wall / over-the-shoulder glance] — convey [personality trait: regal / vulnerable / rebellious / mysterious].\n\nFace: sharp focus on the eyes — [expression: subtle smirk, intense stare, gentle smile, defiant glare]. Natural skin texture with visible pores, micro-imperfections, catchlights in the eyes.\n\nScene: [studio backdrop / urban street / palace interior / forest clearing / rooftop at dusk]. Background should support the character story without overpowering the subject. Shallow depth of field separating subject from background.\n\nLighting: [key light direction and quality: soft diffused window light / dramatic Rembrandt side-light / warm golden hour rim-light / cool moonlight]. Subtle fill to preserve shadow detail. Hair light for separation from background.\n\nStyle: cinematic portrait photography, photorealistic, shot on [lens reference: 85mm f/1.4 / 50mm f/1.2 prime], fine film grain, subtle color grading in [warm / cool / desaturated] tones.\n\nOutput: single subject centered or on rule-of-thirds line, no text overlay.\n\nAvoid: plastic skin, over-airbrushed, perfect symmetry, unnatural catchlights, busy background, costume jewelry that distracts, flat lighting that flattens facial structure."
+ },
+ {
+  "id": "scene_concept",
+  "source": "studio-presets",
+  "category": "preset",
+  "mode": null,
+  "title": "场景概念图",
+  "prompt": "地点：[详细描述场景：破旧工厂布满碎窗生锈机械/深夜赛博朋克市场霓虹交错/清幽竹林青苔石径/奢华顶层公寓俯瞰都市天际线]。\n\n时刻与氛围：[时段：金色黄昏/午夜/黎明/阴天午后]。[季节天气：秋叶纷落/夏日热霾/冬雪飘零/春樱烂漫]。[氛围元素：浓雾渐起/光束中的浮尘/湿路面霓虹倒影/暮色萤火虫]。\n\n构图：广角定场镜头，[焦距：超广14mm/广角24mm/标准35mm]。深景深确保前中后景清晰。[机位：平视/低角度仰拍/高角度俯拍/倾斜镜头制造不安]。强烈引导线引向[焦点描述]。\n\n灯光：[光源方向与质感：高窗洒下光束形成丁达尔/霓虹招牌路灯投下彩色光池/月投长蓝影/暖烛火光壁炉摇]。[反差：高反差黑色电影/柔和阴天平光/斑驳林间光]。\n\n色调：[主色调：暖琥珀+深青/冷青+哑灰/浓翠+土棕/暗底霓虹]。调色风格[青橙/消色冷感/复古暖感/赛博霓虹]。\n\n风格：电影概念设计，写实质感，制作级接景画水准，所有表面纹理清晰，空气透视远景微雾化。\n\n输出：无人物的纯环境镜头，无文字叠加，无水印。\n\n避免：空洞平光、素材库风格、未完或模糊区域、过度卡通渲染、出现人物（除非要求）、镜头畸变扭曲建筑。",
+  "prompt_en": "Location: [describe location in detail: abandoned factory with broken windows and rusted machinery / bustling cyberpunk market district at night / serene bamboo forest with moss-covered stone path / luxury penthouse overlooking city skyline].\n\nTime & Atmosphere: [time of day: golden hour / midnight / dawn / overcast afternoon]. [Season and weather: autumn leaves falling / summer heat haze / winter snowfall / spring cherry blossoms]. [Atmospheric elements: fog rolling in / dust motes in sunbeams / neon reflections on wet pavement / fireflies in twilight].\n\nComposition: wide establishing shot, [focal length: ultra-wide 14mm / wide 24mm / standard 35mm]. Deep depth of field ensuring foreground-to-background sharpness. [Camera angle: eye-level / low-angle looking up / high-angle bird's-eye / Dutch tilt for unease]. Strong leading lines drawing the eye toward [focal point description].\n\nLighting: [light source direction and quality: sunlight streaming through high windows creating god rays / neon signs and street lamps casting multicolored pools / moon casting long blue shadows / warm candlelight and flickering fireplace]. [Contrast level: high-contrast noir / soft flat overcast / dappled forest light].\n\nColor Palette: [dominant palette: warm amber + deep teal / cold cyan + muted gray / rich emerald + earthy brown / vibrant neon on dark]. Color grading in [teal-orange / desaturated cold / vintage warm / cyberpunk neon] style.\n\nStyle: cinematic concept art, photorealistic, production-quality matte painting level, detailed textures on all surfaces, atmospheric perspective with distant elements slightly hazed.\n\nOutput: empty of characters — pure environment shot, no text overlay, no watermark.\n\nAvoid: empty flat lighting, generic stock-photo look, unfinished or blurry areas, over-cartoonish rendering, characters visible (unless specifically requested), lens distortion that warps architecture unnaturally."
+ },
+ {
+  "id": "poster_keyart",
+  "source": "studio-presets",
+  "category": "preset",
+  "mode": null,
+  "title": "宣传海报",
+  "prompt": "设计：高端电影海报/主视觉，类型[古装爱情/心理惊悚/奇幻史诗/都市剧情]。\n\n主视觉：[核心元素：孤独人影被燃烧天空映成剪影/雨中街头两人对峙/破碎王座上的皇冠/深渊两端伸向彼此的手]。画面必须无字讲述故事。\n\n标题字：大幅电影标题\"[你的剧名]\"，位置[居中/上三分/下三分]。定制字体融入场景——[烫金衬线字体/做旧无衬线/优雅书法/粗体几何]。标题投射微影或微光融入画面而非浮于表面。\n\n标语：小字副标题\"[你的标语——8字以内]\"，位置[标题下方/海报顶部]，使用[对比/互补]字体。\n\n构图：戏剧化视觉层次——核心元素占 60-70%，标题 15-20%，标语 5%，留白 10-15%。[三分法/黄金螺旋/对称/对角线]构图。\n\n调色：电影级[青橙分色/低压消色/宝石色调/高反差单色]。主体与背景强色彩对比。边缘暗角框住画面。\n\n质感：细腻胶片颗粒，微尘/划痕质感，纸张纹理。角落或主体后方轻微漏光/镜头光晕增氛围。\n\n布光：戏剧化电影布光——[单主光制造明暗法/轮廓光分离主体与暗背景/彩色滤片在面部/剪影投射[颜色]强调光]。\n\n输出：专业电影海报品质，适合社媒传播和流媒体缩略图。\n\n避免：通用浮空标题、无深度扁平设计、过多元素争抢、低对比小尺寸不可读、廉价特效、滥用滤镜、默认字体。",
+  "prompt_en": "Design: premium movie poster / key art for a [genre: historical romance / psychological thriller / fantasy epic / contemporary drama].\n\nMain Visual: [hero element: lone figure silhouetted against a burning sky / two characters facing each other in a rain-soaked street / crown resting on a shattered throne / hands reaching toward each other across a chasm]. The visual must tell the story without words.\n\nTitle Treatment: large cinematic title \"[YOUR TITLE]\" positioned [center / top third / bottom third]. Custom typography integrated into the scene — [gold embossed serif / distressed sans-serif / elegant calligraphy / bold geometric]. Title casts subtle shadows or glow integrating it into the image rather than floating on top.\n\nTagline: small subtitle text \"[YOUR TAGLINE — keep under 8 words]\" placed [below title / top of poster] in [contrasting / complementary] typography.\n\nComposition: dramatic visual hierarchy — the hero element dominates 60-70% of frame, title 15-20%, tagline 5%, negative space 10-15%. [Rule-of-thirds / golden spiral / symmetrical / diagonal] composition.\n\nColor Grade: cinematic [teal-orange split tone / moody desaturated / rich jewel tones / high-contrast monochrome]. Strong color contrast between subject and background. Vignette darkening edges to frame the center.\n\nTexture: fine film grain, subtle dust/scratches on film, paper texture for print feel. Light leak or lens flare in [top corner / behind subject] for atmospheric effect.\n\nLighting: dramatic cinematic lighting — [single key light creating chiaroscuro / rim light separating subject from dark background / colored gels casting [color] accent on subject's [face/silhouette]].\n\nOutput: professional movie poster quality suitable for social media promotion and streaming platform thumbnail.\n\nAvoid: generic floating title treatment, flat design without depth, too many competing elements, low contrast that makes it unreadable at small sizes, cheesy effects, overused Photoshop filters, default fonts."
+ },
+ {
+  "id": "cinematic_still",
+  "source": "studio-presets",
+  "category": "preset",
+  "mode": null,
+  "title": "电影感剧照",
+  "prompt": "画面：单帧电影感剧照，[类型]电影——应像专业电影截帧，非摆拍拍摄。\n\n主体：[角色描述]正在[动作：沿走廊走远/凝望雨窗/黑暗中点烟/屈膝低头/对话中手势]。动作必须不刻意、自然——截取自更大叙事中的瞬间。\n\n场景：[带氛围细节的地点：走廊荧光灯闪烁/凌晨3点老式餐厅/破晓海风悬崖/空旷落寞华丽舞厅]。环境与角色共同叙事。\n\n构图：[构图意图：电影宽幅遮幅感/全画满幅]。[机位：低角度英雄感/高角度脆弱感/平视亲密感/偏移失衡]。有意留白[左/右/上]方为后期标题留位。\n\n镜头与光学：[镜头：35mm变形宽银幕/50mm球面/85mm人像]。[光圈：f/1.4全开梦幻浅景深/f/5.6深焦]。[镜头特性：边缘轻微桶形畸变/微色散/自然暗角]。\n\n布光：有源布光——[场景内台灯/窗光/路灯/烛火]。[质感：硬日光锐利投影/柔阴天包裹主体/3200K暖钨丝+5600K冷日光混合]。[反差比：4:1戏剧/2:1自然]。\n\n色调：[色温：暖琥珀偏色/冷蓝偏色/中性平衡]。微分色——[暖高光+冷阴影/冷高光+暖阴影]。[胶片模拟：柯达Portra 400暖感/柯达Vision3 500T钨丝/富士Eterna鲜绿]。\n\n颗粒与质感：35mm细腻胶片颗粒，高光处微光晕，微反差保留，无过度数码感。\n\n输出：单帧，写实，非插画。\n\n避免：摆拍素材风、过度HDR、过度降噪数码洁净、角色直视镜头、打破第四面墙、无源镜头光晕、CGI质感、人工感景深。",
+  "prompt_en": "Frame: single cinematic still from a [genre] film — this should look like a frame grab from a professionally shot movie, not a staged photograph.\n\nSubject: [character description] performing [action: walking away down a corridor / staring out a rain-streaked window / lighting a cigarette in the dark / kneeling with head bowed / mid-dialogue gesture]. The action must feel unposed and natural — a moment caught within a larger narrative.\n\nScene: [location with atmospheric detail: hospital hallway with flickering fluorescent / vintage diner at 3am / windswept cliff at dawn / opulent ballroom now empty and silent]. Environment tells as much story as the character.\n\nComposition: [framing intent: cinematic letterbox feel / full-frame tight]. [Camera angle: low-angle heroic / high-angle vulnerable / eye-level intimate / off-center unbalanced]. Intentional negative space on [left/right/top] for title placement in post.\n\nCamera & Lens: [lens: 35mm anamorphic / 50mm spherical / 85mm portrait]. [Aperture: wide open f/1.4 for dreamy shallow DOF / stopped down f/5.6 for deep focus]. Subtle [lens artifact: barrel distortion at edges / slight chromatic aberration / natural vignette].\n\nLighting: motivated light source — [practical lamp in scene / window light / streetlight / candle flame]. [Quality: hard sunlight casting crisp shadows / soft overcast wrapping around subject / practical mixing warm 3200K tungsten with cool 5600K daylight]. [Contrast ratio: 4:1 dramatic / 2:1 natural].\n\nColor: [color temperature: warm amber push / cold blue bias / neutral balanced]. Subtle split-toning — [warm highlights + cool shadows / cool highlights + warm shadows]. [Film stock emulation: Kodak Portra 400 warmth / Kodak Vision3 500T tungsten / Fuji Eterna vivid greens].\n\nGrain & Texture: fine 35mm film grain, slight halation around bright sources, micro-contrast preserved, nothing clinically digital.\n\nOutput: single frame, photorealistic, not an illustration.\n\nAvoid: staged stock-photo pose, over-processed HDR look, too-clean digital noise reduction, characters looking directly at camera, breaking the fourth wall, lens flares without motivation, CGI-looking elements, depth-of-field that looks artificial."
+ },
+ {
+  "id": "character_turnaround",
+  "source": "studio-presets",
+  "category": "preset",
+  "mode": "character_sheet",
+  "title": "角色设定四视图",
+  "prompt": "景别：中远景设定图版式，制作参考图，不是剧情静帧。\n构图：横版多格设定版式，纯白无缝背景。左侧约 40%：正面胸像特写；右侧三格全身 A-Pose 横排——正面 / 四分之三侧 / 背面。分格均匀，不重叠。\n\n主体：[角色：年龄、性别、体型、脸型、瞳色、发型、肤色、标志性特征]。\n服装：[服装层次、面料、配色、配饰]——四格完全一致。\n一致性：四格面部、发型、服装、比例锁定，不允许换装。\n\n布光：柔和影棚主光左前，轻辅光，阴影浅，保证轮廓与衣褶可读。\n风格：角色设定/模型表，线条与结构清晰，写实或[项目风格]，可直接作参考图。\n输出：无文字标注，无水印，无杂乱道具。\n\n避免：电影感散景、戏剧化高反差、每格服装不同、多余肢体、全身图裁脚。",
+  "prompt_en": "Framing: medium-wide design sheet layout, clean production reference, not a cinematic still.\nComposition: horizontal multi-panel board on pure white seamless background. Left ~40% of frame: chest-up portrait facing camera. Right side: three full-body A-pose panels in a row — front / three-quarter / back. Even panel spacing, no overlapping.\n\nSubject: [character: age, gender, build, face shape, eye color, hairstyle, skin tone, distinctive marks].\nAttire: [clothing layers, fabric, palette, accessories] — identical across all four panels.\nIdentity lock: same face, hair, costume, and proportions in every panel; no outfit changes between views.\n\nLighting: soft even studio key from front-left, gentle fill, minimal hard shadow so silhouette and fabric folds stay readable.\nStyle: character design sheet / model sheet, clean line definition, photoreal or [project style], production-ready reference.\nOutput: no text labels, no watermark, no props clutter.\n\nAvoid: cinematic bokeh, dramatic noir lighting, different outfits per panel, extra limbs, cropped feet on full-body panels."
+ },
+ {
+  "id": "prop_sheet",
+  "source": "studio-presets",
+  "category": "preset",
+  "mode": "prop_sheet",
+  "title": "道具三视图",
+  "prompt": "景别：道具设定中景，单物体目录级清晰度。\n构图：浅灰无缝背景横排三视图——正面全貌 / 45° 侧视 / [关键细节：雕刻/铰链/宝石/磨损] 特写。视觉权重均衡，仅轻投影。\n\n主体：[道具：必要时相对手掌尺寸、材质、颜色、表面工艺、跨集可识别的独特痕迹]。\n材质：[金属/木/玉/织物…] 可触微细节——划痕、纹理、抛光、边缘磨损。\n布光：柔和顶光 + 轻轮廓光分离背景，高光不爆。\n风格：道具设定参考，写实产品摄影，制作表。\n输出：干净背景，无文字，除非比例需要不出现手。\n\n避免：生活场景杂乱、无关多物体、logo 文字、无重量感的悬浮 CGI。",
+  "prompt_en": "Framing: product/prop design sheet, medium shots of a single object, studio catalog clarity.\nComposition: three horizontal views on clean light-gray seamless — front full view / 45° side / detail close-up of [key feature: engraving / hinge / gem / wear]. Equal visual weight, soft drop shadow only.\n\nSubject: [prop: size relative to hand if helpful, material, color, surface finish, unique marks that must stay recognizable across episodes].\nMaterials: [metal/wood/jade/fabric…] with tactile micro-detail — scratches, grain, polish, edge wear.\nLighting: soft overhead softbox + subtle rim to separate from background; no harsh specular blowouts.\nStyle: prop design reference, photoreal product photography, production sheet.\nOutput: empty background, no hands unless needed for scale, no text.\n\nAvoid: busy lifestyle scene, multiple unrelated objects, logo text, floating CGI look without material weight."
+ },
+ {
+  "id": "product_hero",
+  "source": "studio-presets",
+  "category": "preset",
+  "mode": "product_sheet",
+  "title": "产品主视觉",
+  "prompt": "景别：产品英雄中近景，广告主视觉。\n构图：[产品]居中或三分线，预留干净负空间（画面内不写字）。微侧 3/4 角展示体积与主立面。\n\n主体：[产品类型/配色/材质/要强调的英雄细节]。表面保真——反射、边缘、接缝要像可量产。\n环境：[影棚无缝 / 极简生活台面 / 黑色亚克力反光 / 柔渐变]。背景只托产品。\n布光：[柔光美容光 / 硬轮廓科技感 / 暖窗生活感]。高光可控。\n风格：高端广告静帧，写实，产品锐利。\n输出：单主体，无水印。\n\n避免：杂乱道具、难认小字、融化塑料几何、多余悬浮 logo。",
+  "prompt_en": "Framing: hero product close-up to medium shot, commercial key visual.\nComposition: [product] centered or rule-of-thirds, generous negative space for optional title later (leave clean — no text in image). Slight three-quarter angle to show depth and logo face if any.\n\nSubject: [product name/type, colorway, materials, hero detail to emphasize]. Surface fidelity critical — reflections, edges, seams must look manufacturable.\nEnvironment: [seamless studio / minimal lifestyle surface / reflective black acrylic / soft gradient]. Background supports product, never competes.\nLighting: [softbox beauty / hard rim for premium tech / warm window for lifestyle]. Controlled speculars; brand-color accents optional.\nStyle: premium advertising still, photoreal, sharp focus on product.\nOutput: single hero product, no watermark, no fake UI chrome.\n\nAvoid: cluttered props, unreadable tiny labels, melted plastic geometry, extra floating logos."
+ },
+ {
+  "id": "storyboard_frame",
+  "source": "studio-presets",
+  "category": "preset",
+  "mode": null,
+  "title": "分镜静帧",
+  "prompt": "景别：[大远景/远景/中景/中近景/特写]——本拍只选一个。\n构图：[平视/仰/俯]，主体在[居中/三分线]，前中后景层次清楚。\n\n定格瞬间：[谁在哪、动作顶点姿态、视线方向；只写画内此刻，不写过去未来剧情]。\n角色：[A/B 外貌服装] 多人时身份锁定。\n场景：[地点锚点、时段、天气]。\n光色与情绪：[主光方向、反差、色盘] 对应[紧张/温柔/高光/孤独]。\n风格：电影分镜静帧/制作画格，写实或[风格]，单帧非拼贴。\n输出：无分格线、无箭头、无字幕。\n\n避免：多格漫画版式、乱加动态模糊、对话框、角色串脸。",
+  "prompt_en": "Framing: [shot size: extreme long / long / medium / medium close-up / close-up] — pick ONE for this beat.\nComposition: [eye-level / low angle / high angle], subject placement on [center / thirds], clear foreground–mid–background depth.\n\nFrozen moment: [who is where, pose at peak of the beat, eye-line, what just happened in-frame only — no past/future narration].\nCharacters: [A/B looks and wardrobe] must stay consistent if multiple people.\nScene: [location anchors, time of day, weather].\nLighting & mood: [key direction, contrast, palette] matching [tense / tender / triumphant / lonely].\nStyle: cinematic storyboard still / production frame, photoreal or [style], single frame not a collage.\nOutput: no panel borders, no arrows, no text overlays.\n\nAvoid: multi-panel comic layout, motion blur spam, text bubbles, identity drift between characters."
+ }
+]

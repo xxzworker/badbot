@@ -1,0 +1,166 @@
+/*
+ * Layout motion (packages/web/src/styles/motion.css).
+ * Columns slide instead of snapping when the window crosses a layout breakpoint or a phone moves
+ * between the list and a chat. Same recipe as tweb: transform only, 300ms, cubic-bezier(.4, 0, .2, 1).
+ *
+ * Resize crossings are one-off keyframes switched on by useLayoutShift, which puts
+ * `is-layout-shifting` and `data-layout-shift="list-in|list-out|page"` on the root
+ * for ~340ms. They animate the individual `translate` property from where the column used to be to
+ * where it now sits, so nothing runs while the window is merely being dragged.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --motion-ms: 300ms;
+    --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    /* Chat-list column in the wide layout: card plus its 12px page gap. */
+    --motion-list-w: calc(var(--rail-width) + 12px);
+  }
+
+  /* ---- Wide <-> pages (926px), modern layout ------------------------------------------------ */
+  :root[data-layout-shift~="list-in"]:not([data-ui-style="classic"]) .sidebar-container:not(.is-open) {
+    transition: none;
+    animation: motion-list-in var(--motion-ms) var(--motion-ease);
+  }
+  :root[data-layout-shift~="list-out"]:not([data-ui-style="classic"]) .chat-main {
+    animation: motion-chat-out var(--motion-ms) var(--motion-ease);
+  }
+  :root[data-layout-shift~="list-in"]:not([data-ui-style="classic"]) .chat-main {
+    animation: motion-chat-in var(--motion-ms) var(--motion-ease);
+  }
+
+  /* The list card slides in from the left when the window grows into the wide layout. Shrinking out of it
+     leaves a page layout whose list is a full page with no column to slide, so only the chat content moves. */
+  @keyframes motion-list-in {
+    from { translate: calc(-100% - 24px) 0; }
+  }
+  /* The chat box jumps to its new width at once; its content slides the distance the list gave up or took. */
+  @keyframes motion-chat-out {
+    from { translate: var(--motion-list-w) 0; }
+  }
+  @keyframes motion-chat-in {
+    from { translate: calc(-1 * var(--motion-list-w)) 0; }
+  }
+
+  /* ---- Details drawer: one motion both ways, in from and out to the right edge ----------------
+     The pane is mounted a motion longer than it is open (components/useDetailsPresence.ts), so the
+     exit runs instead of the pane vanishing; @starting-style gives the first style of the enter. */
+  :root .chat-details-pane {
+    transition:
+      transform var(--motion-ms) var(--motion-ease),
+      opacity var(--motion-ms) var(--motion-ease);
+  }
+  @starting-style {
+    :root .chat-details-pane {
+      transform: translate3d(calc(100% + 24px), 0, 0);
+      opacity: 0;
+    }
+  }
+  :root .chat-details-pane.is-closing {
+    transform: translate3d(calc(100% + 24px), 0, 0);
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* The scrim fades with the pane, so the chat does not flash bright under a leaving drawer. */
+  :root .chat-details-backdrop {
+    transition: opacity var(--motion-ms) var(--motion-ease);
+  }
+  @starting-style {
+    :root .chat-details-backdrop {
+      opacity: 0;
+    }
+  }
+  :root .chat-details-backdrop.is-closing {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ---- Classic: drawer <-> phone pages (768px): whatever page appears fades in ------------- */
+  :root[data-layout-shift~="page"] :is(.chat-main, .sidebar) {
+    animation: motion-fade-in var(--motion-ms) var(--motion-ease);
+  }
+  @keyframes motion-fade-in {
+    from { opacity: 0; }
+  }
+
+  /* ---- Narrow: list page <-> chat page ------------------------------------------------------
+     tweb layers the pages: the one that arrives slides in over the one that leaves, which drifts a
+     quarter of the width and fades. The list is kept mounted (not display: none) so it can animate. */
+  /* Modern flips to pages at 925px (hooks/usePageLayout.ts); classic keeps its 768px phone breakpoint. */
+  @media (max-width: 925px) {
+    /* The list leaves; the chat stays put underneath. Sliding chat in from 100% made Safari
+       paint it at rest for one frame and then restart the transform — list → chat → list → chat. */
+    :root:not(.is-layout-shifting):not([data-ui-style="classic"]) .sidebar {
+      transition:
+        transform var(--motion-ms) var(--motion-ease),
+        opacity var(--motion-ms) var(--motion-ease),
+        visibility 0s linear;
+    }
+    :root:not(.is-layout-shifting):not([data-ui-style="classic"]) .sidebar.is-mobile-closed {
+      transition:
+        transform var(--motion-ms) var(--motion-ease),
+        opacity var(--motion-ms) var(--motion-ease),
+        visibility 0s linear var(--motion-ms);
+    }
+    :root:not([data-ui-style="classic"]) .sidebar,
+    :root:not([data-ui-style="classic"]) .sidebar.is-mobile-closed {
+      display: flex;
+    }
+    :root:not([data-ui-style="classic"]) .app-container .sidebar-container .sidebar.is-mobile-closed,
+    .app-container.is-list-page .chat-main {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+    }
+    :root:not([data-ui-style="classic"]) .sidebar.is-mobile-closed {
+      visibility: hidden;
+      opacity: 0;
+      transform: translate3d(-25%, 0, 0);
+      pointer-events: none;
+    }
+    .app-container.is-list-page .chat-main {
+      visibility: hidden;
+      /* The list fades back in over the chat, so the chat has to stay painted until it lands.
+         The selector only matches while the list page is on screen, so going back into a chat
+         drops the transition and reveals it on the first frame. */
+      transition: visibility 0s linear var(--motion-ms);
+      pointer-events: none;
+    }
+  }
+  @media (max-width: 768px) {
+    :root:not(.is-layout-shifting)[data-ui-style="classic"] .sidebar,
+    :root:not(.is-layout-shifting)[data-ui-style="classic"] .chat-main {
+      transition:
+        transform var(--motion-ms) var(--motion-ease),
+        opacity var(--motion-ms) var(--motion-ease),
+        visibility 0s linear;
+    }
+    :root[data-ui-style="classic"] .sidebar,
+    :root[data-ui-style="classic"] .sidebar.is-mobile-closed {
+      display: flex;
+    }
+    /* The page that is away leaves the flex row, so the one in view keeps the full width. */
+    :root[data-ui-style="classic"] .app-container .sidebar-container .sidebar.is-mobile-closed,
+    :root[data-ui-style="classic"] .app-container:has(.sidebar.is-open) .chat-main {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+    }
+    :root[data-ui-style="classic"] .sidebar.is-mobile-closed {
+      visibility: hidden;
+      opacity: 0;
+      transform: translate3d(-25%, 0, 0);
+      pointer-events: none;
+    }
+    :root:not(.is-layout-shifting)[data-ui-style="classic"] .sidebar.is-mobile-closed,
+    :root:not(.is-layout-shifting)[data-ui-style="classic"] .app-container:has(.sidebar.is-open) .chat-main {
+      /* Leave the page visible until its slide has finished, then drop it from hit-testing and focus. */
+      transition-delay: 0s, 0s, var(--motion-ms);
+    }
+    :root[data-ui-style="classic"] .app-container:has(.sidebar.is-open) .chat-main {
+      visibility: hidden;
+      opacity: 0;
+      transform: translate3d(100%, 0, 0);
+      pointer-events: none;
+    }
+  }
+}

@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  # Branches run through their pull request; pushing to main checks what was merged.
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        tz: [UTC, Asia/Shanghai]
+    permissions:
+      contents: read
+    env:
+      TZ: ${{ matrix.tz }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.14.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Install Xvfb and x11vnc (browser screen tests)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb x11vnc
+
+      - name: Unit tests
+        run: pnpm test
+
+  build-e2e:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.14.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Release checks (script tests, public export scan, size and startup budgets, license notices)
+        run: |
+          node --test scripts/licenses.test.mjs scripts/budgets.test.mjs scripts/scan-public.test.mjs scripts/check-public-export.test.mjs scripts/export-public.test.mjs scripts/docs.test.mjs
+          node scripts/budgets.mjs
+          node scripts/licenses.mjs --check
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+
+      - name: Install Playwright Chromium and WebKit
+        working-directory: tests/e2e
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Chaos tests
+        run: pnpm --filter @pibot/chaos test
+
+      - name: End-to-end tests
+        run: pnpm e2e
+
+      - name: Build Docker image
+        run: docker build --tag pibot:ci .

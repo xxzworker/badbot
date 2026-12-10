@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pibot · 软糖头像（悬停看你 / 后空翻 / 呼吸 / 眨眼）</title>
+<!-- 与 packages/web/src/components/BotAvatar.tsx + mascotGaze.ts + chat.css 的 .bot-mascot 段保持同步：
+     同一组外形 path、眼睛参数、悬停跟随算法与同名 class（mascot-flip / mascot-lean / mascot-body / mascot-gaze / mascot-eyes ...）。 -->
+<style>
+  :root { --bg:#f8f9fa; --card:#fff; --text:#1a1a1c; --muted:#737373; --border:rgba(0,0,0,.08); --accent:#ee7a32; }
+  [data-theme="dark"] { --bg:#111113; --card:#1c1c1f; --text:#f2f2f5; --muted:#888890; --border:rgba(255,255,255,.08); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; background:var(--bg); color:var(--text); padding:36px 24px 64px; line-height:1.5; }
+  .container { max-width:980px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:24px; }
+  h1 { font-size:21px; display:flex; gap:10px; align-items:center; }
+  .badge { font-size:12px; padding:2px 8px; background:rgba(238,122,50,.12); color:var(--accent); border-radius:999px; }
+  .sub { color:var(--muted); font-size:13px; margin-top:4px; }
+  button { font:inherit; cursor:pointer; }
+  .theme-toggle, .ctrl-btn { padding:6px 12px; font-size:12px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); }
+  .ctrl-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .ctrl-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; margin-bottom:20px; }
+  .controls-bar { display:flex; flex-wrap:wrap; gap:8px; padding:12px 16px; background:var(--bg); border-radius:8px; margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; }
+  .cell { border:1px solid var(--border); border-radius:12px; padding:18px 12px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; }
+  .cell .bot-mascot { width:56px; height:56px; }
+  .cell-name { font-size:13px; font-weight:600; }
+  .cell-desc { font-size:11px; color:var(--muted); }
+  .section-title { font-size:15px; font-weight:600; margin:28px 0 14px; }
+  .row { display:grid; grid-template-columns:240px 1fr; gap:20px; }
+  .mock-sidebar { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:4px; }
+  .rail-bot-row { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; cursor:pointer; }
+  .rail-bot-row:hover { background:rgba(127,127,127,.08); }
+  .rail-bot-row .bot-mascot { width:30px; height:30px; }
+  .rail-bot-row small { display:block; font-size:11px; color:var(--muted); }
+  .chat { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:14px; }
+  .bubble-row { display:flex; gap:10px; align-items:flex-start; }
+  .bubble-row .bot-mascot { width:30px; height:30px; }
+  .bubble { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:10px 14px; font-size:13px; }
+  .big { display:flex; justify-content:center; gap:36px; padding:10px 0 4px; }
+  .big .bot-mascot { width:120px; height:120px; }
+
+  /* ===== 以下与 chat.css 的 .bot-mascot 段一致 ===== */
+  /* Flat jelly mascot avatar: a little larger than the emoji glyph it replaces.
+     One transform per group, outermost first, so no effect overrides another:
+       .mascot-flip  one-shot backflip (.is-flipping, double-click / flip prop)
+       .mascot-lean  body leans toward the pointer while hovered (inline, mascotGaze.ts)
+       .mascot-body  gentle breathe while idle, light tremble while busy/replying
+       .mascot-gaze  eye group slides toward the pointer while hovered (inline, mascotGaze.ts)
+       .mascot-eyes  blinks (scaleY) and lifts a touch while thinking
+     Motion is kept small on purpose: these sit next to text and should feel alive, not bouncy. */
+  .bot-mascot {
+    display: block;
+    width: 1.3em;
+    height: 1.3em;
+    flex: none;
+    overflow: visible; /* the lean and flip overshoot the 64x64 box a little */
+    transition: transform .15s ease;
+  }
+
+  /* Body = shape + eyes, squashed from just below centre so it feels like it sits on something. */
+  .bot-mascot .mascot-body {
+    transform-origin: 32px 42px;
+    animation: mascot-breathe 4.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .bot-mascot.is-busy .mascot-body,
+  .bot-mascot.is-replying .mascot-body {
+    animation: mascot-jiggle 0.9s ease-in-out infinite;
+  }
+
+  /* Thinking is busy but calmer: a slightly quicker breath instead of the tremble. */
+  .bot-mascot.is-thinking:not(.is-replying) .mascot-body {
+    animation: mascot-breathe-busy 1.9s ease-in-out infinite;
+  }
+
+  /* Idle: X and Y swell very slightly out of phase, like a soft body breathing. */
+  @keyframes mascot-breathe {
+    0%, 100% { transform: scale(1, 1); }
+    30%      { transform: scale(1.012, 0.988); }
+    65%      { transform: scale(0.994, 1.014) translateY(-0.3px); }
+  }
+
+  @keyframes mascot-breathe-busy {
+    0%, 100% { transform: scale(1, 1); }
+    35%      { transform: scale(1.02, 0.98); }
+    70%      { transform: scale(0.988, 1.022) translateY(-0.4px); }
+  }
+
+  /* Busy/replying: a light jelly tremble, not a bounce (<= 3% squash, <= 0.5deg wobble). */
+  @keyframes mascot-jiggle {
+    0%, 100% { transform: scale(1, 1) rotate(0deg); }
+    25%      { transform: scale(1.025, 0.975) translateY(0.3px) rotate(-0.4deg); }
+    55%      { transform: scale(0.98, 1.025) translateY(-0.5px) rotate(0.4deg); }
+    80%      { transform: scale(1.008, 0.994); }
+  }
+
+  /* Hover look: eyes and body glide there together; the body follows with a soft jelly overshoot. */
+  .bot-mascot .mascot-gaze {
+    transition: transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .bot-mascot.is-gazing .mascot-gaze {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bot-mascot.is-gazing .mascot-lean {
+    transition: transform 0.32s cubic-bezier(0.34, 1.2, 0.64, 1);
+  }
+
+  .bot-mascot .mascot-lean {
+    transform-origin: 32px 54px; /* lean from the base, like a jelly twisting on a table */
+    transition: transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  /* Backflip: crouch, jump, full turn, soft landing. */
+  .bot-mascot .mascot-flip {
+    transform-origin: 32px 34px;
+  }
+
+  .bot-mascot .mascot-flip.is-flipping {
+    animation: mascot-backflip 0.8s cubic-bezier(0.45, 0, 0.25, 1) 1;
+  }
+
+  @keyframes mascot-backflip {
+    0%   { transform: translateY(0) rotate(0deg) scale(1, 1); }
+    15%  { transform: translateY(2px) rotate(0deg) scale(1.06, 0.92); }
+    50%  { transform: translateY(-12px) rotate(-180deg) scale(0.96, 1.04); }
+    82%  { transform: translateY(0) rotate(-360deg) scale(1.05, 0.95); }
+    100% { transform: translateY(0) rotate(-360deg) scale(1, 1); }
+  }
+
+  .bot-mascot .mascot-eyes {
+    transition: transform 0.12s ease;
+  }
+
+  .bot-mascot.is-blinking .mascot-eyes {
+    transform: scaleY(0.1) !important;
+  }
+
+  .bot-mascot.is-thinking .mascot-eyes {
+    transform: translateY(-1.5px);
+  }
+
+  .bot-mascot.is-waiting {
+    transform: rotate(6deg);
+  }
+
+  .bot-mascot .eyes-reply {
+    display: none;
+  }
+
+  .bot-mascot.is-replying .eyes-normal {
+    display: none;
+  }
+
+  .bot-mascot.is-replying .eyes-reply {
+    display: block;
+  }
+
+  .avatar-ring-wrapper:hover .bot-mascot {
+    transform: scale(1.04);
+  }
+
+  /* Sidebar avatars: an almost still breath while idle (body only), the light tremble while busy.
+     The blink stays on the eyes and runs only while the row is hovered or the bot is busy. */
+  .rail-bot-row .bot-mascot .mascot-body,
+  .rail-room-row .bot-mascot .mascot-body {
+    animation: mascot-breathe-soft 5s ease-in-out infinite;
+  }
+
+  .rail-bot-row .bot-mascot.is-busy .mascot-body,
+  .rail-room-row .bot-mascot.is-busy .mascot-body {
+    animation: mascot-jiggle 0.9s ease-in-out infinite;
+  }
+
+  @keyframes mascot-breathe-soft {
+    0%, 100% { transform: scale(1, 1); }
+    40%      { transform: scale(1.008, 0.992); }
+    70%      { transform: scale(0.996, 1.01); }
+  }
+
+  @keyframes mascot-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+  }
+
+  @media (hover: hover) {
+    .rail-bot-row:hover .bot-mascot .mascot-eyes,
+    .rail-room-row:hover .bot-mascot .mascot-eyes {
+      animation: mascot-blink 4s ease-in-out infinite;
+    }
+  }
+
+  .rail-bot-row .bot-mascot.is-busy .mascot-eyes,
+  .rail-room-row .bot-mascot.is-busy .mascot-eyes {
+    animation: mascot-blink 4s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bot-mascot,
+    .bot-mascot .mascot-flip,
+    .bot-mascot .mascot-lean,
+    .bot-mascot .mascot-body,
+    .bot-mascot .mascot-gaze,
+    .bot-mascot .mascot-eyes {
+      transition: none !important;
+      transform: none !important;
+      animation: none !important;
+    }
+  }
+
+  /* demo 专用：任务完成的一次性欢呼弹跳 */
+  .bot-mascot.is-boost .mascot-body { animation:mascot-pop .5s ease-out 1 !important; }
+  @keyframes mascot-pop { 0% { transform:scale(.97,1.03); } 40% { transform:scale(1.04,.96) translateY(-1.5px); } 70% { transform:scale(.99,1.01); } 100% { transform:scale(1,1); } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>pibot 软糖头像 <span class="badge">悬停看你 · 后空翻 · 轻呼吸</span></h1>
+      <p class="sub">把鼠标放到某一只头像上左右划：只有它会看你——眼睛整组平移，身体跟着往同一边扭；移开后一起回正。双击头像或点「后空翻」按钮翻一个。闲置极轻呼吸，忙碌时轻颤。</p>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()">切换深浅主题</button>
+  </header>
+
+  <div class="card">
+    <div class="controls-bar" id="controls">
+      <button class="ctrl-btn active" data-state="idle">💤 待机（慢呼吸 + 眨眼）</button>
+      <!-- 表情池随机 + 弹簧变形只在 React 组件 (BotAvatar.tsx / mascotFace.ts) 里实现；本页仅演示身体动作。 -->
+      <button class="ctrl-btn" data-state="thinking">🧠 思考中（稍快呼吸 + 眼神上扬）</button>
+      <button class="ctrl-btn" data-state="replying">💬 回复中（轻颤 + 笑眼）</button>
+      <button class="ctrl-btn" data-state="waiting">⏳ 等待审批（歪头 + 轻颤）</button>
+      <button class="ctrl-btn" data-action="flip">🤸 后空翻</button>
+      <button class="ctrl-btn" data-action="boost">🔥 任务搞定（轻轻一蹦）</button>
+      <button class="ctrl-btn" data-action="blink">👀 手动眨眼</button>
+    </div>
+    <div class="big" id="big"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="section-title">🏢 侧边栏 / 聊天区预览（悬停哪只，哪只看你；双击头像后空翻）</div>
+  <div class="card">
+    <div class="row">
+      <div class="mock-sidebar" id="sidebar"></div>
+      <div class="chat">
+        <div class="bubble-row" data-av="hex"><div class="bubble">把鼠标放到我身上，我才转过来看你 👀</div></div>
+        <div class="bubble-row" data-av="star"><div class="bubble">20–30px 小尺寸下也看得出在扭头，平时安安静静。</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MASCOTS = [{"id": "hex", "color": "#ee7a32", "path": "M55.25 26.5C57.5 30.4 57.5 35.6 55.25 39.5L49.25 49.89C47 53.78 42.5 56.38 38 56.38L26 56.38C21.5 56.38 17 53.78 14.75 49.89L8.75 39.5C6.5 35.6 6.5 30.4 8.75 26.5L14.75 16.11C17 12.22 21.5 9.62 26 9.62L38 9.62C42.5 9.62 47 12.22 49.25 16.11Z", "cx": 32.0, "cy": 31.0, "gap": 6.5, "rx": 3.0, "ry": 4.2, "glasses": false, "maxX": 6.5, "maxY": 5.0, "name": "管家 · Hex", "desc": "圆角六边"}, {"id": "boost", "color": "#f59e0b", "path": "M24 9H40A16 16 0 0 1 56 25V39A16 16 0 0 1 40 55H24A16 16 0 0 1 8 39V25A16 16 0 0 1 24 9Z", "cx": 32.0, "cy": 30.0, "gap": 6.5, "rx": 3.0, "ry": 4.2, "glasses": false, "maxX": 7.5, "maxY": 6.0, "name": "元气 · Boost", "desc": "软糖方块"}, {"id": "turbo", "color": "#1680f3", "path": "M6.5 33A25.5 25.5 0 1 1 57.5 33A25.5 25.5 0 1 1 6.5 33Z", "cx": 32.0, "cy": 31.0, "gap": 6.5, "rx": 3.0, "ry": 4.2, "glasses": false, "maxX": 7.0, "maxY": 6.0, "name": "冲刺 · Turbo", "desc": "正圆"}, {"id": "nerd", "color": "#18181c", "path": "M20.5 11H43.5A14 14 0 0 1 57.5 25V41A14 14 0 0 1 43.5 55H20.5A14 14 0 0 1 6.5 41V25A14 14 0 0 1 20.5 11Z", "cx": 32.0, "cy": 31.0, "gap": 7.5, "rx": 2.4, "ry": 3.3, "glasses": true, "maxX": 7.0, "maxY": 5.5, "name": "极客 · Nerd", "desc": "圆角屏 + 细框眼镜"}, {"id": "ink", "color": "#16161a", "path": "M29.4 9.6C30.6 7.6 33.4 7.6 34.6 9.6C39.6 17.5 52.5 26.5 52.5 38.5A20.5 20.5 0 0 1 11.5 38.5C11.5 26.5 24.4 17.5 29.4 9.6Z", "cx": 32.0, "cy": 37.0, "gap": 5.5, "rx": 2.8, "ry": 3.9, "glasses": false, "maxX": 5.5, "maxY": 5.0, "name": "墨 · Ink", "desc": "墨滴"}, {"id": "mint", "color": "#22c55e", "path": "M21.5 16H42.5A17 17 0 0 1 59.5 33V33A17 17 0 0 1 42.5 50H21.5A17 17 0 0 1 4.5 33V33A17 17 0 0 1 21.5 16Z", "cx": 32.0, "cy": 32.0, "gap": 7.0, "rx": 3.0, "ry": 3.9, "glasses": false, "maxX": 9.0, "maxY": 4.0, "name": "伴读 · Mint", "desc": "横胶囊"}, {"id": "star", "color": "#3e7bf2", "path": "M27.27 13.89C30.11 9.46 33.89 9.46 36.73 13.89L38.46 16.6C40.4 19.63 44.02 22.26 47.5 23.17L50.61 23.98C55.71 25.31 56.88 28.91 53.54 32.98L51.5 35.46C49.22 38.24 47.83 42.49 48.05 46.09L48.24 49.3C48.55 54.55 45.48 56.78 40.58 54.86L37.59 53.69C34.23 52.37 29.77 52.37 26.41 53.69L23.42 54.86C18.52 56.78 15.45 54.55 15.76 49.3L15.95 46.09C16.17 42.49 14.78 38.24 12.5 35.46L10.46 32.98C7.12 28.91 8.29 25.31 13.39 23.98L16.5 23.17C19.98 22.26 23.6 19.63 25.54 16.6Z", "cx": 32.0, "cy": 33.0, "gap": 5.5, "rx": 2.8, "ry": 3.9, "glasses": false, "maxX": 4.0, "maxY": 3.0, "name": "星 · Star", "desc": "圆角软星"}, {"id": "grape", "color": "#8a63e8", "path": "M5 34A27 21 0 1 1 59 34A27 21 0 1 1 5 34Z", "cx": 32.0, "cy": 33.0, "gap": 7.0, "rx": 3.0, "ry": 4.1, "glasses": false, "maxX": 9.0, "maxY": 5.0, "name": "灵感 · Grape", "desc": "软豆椭圆"}, {"id": "peach", "color": "#f43f5e", "path": "M32 55.2C30.9 55.2 29.6 54.5 28.3 53.6C19.4 47.3 6.5 38.2 6.5 24.6C6.5 15.8 13 9.5 20.8 9.5C25.6 9.5 29.6 12 32 15.9C34.4 12 38.4 9.5 43.2 9.5C51 9.5 57.5 15.8 57.5 24.6C57.5 38.2 44.6 47.3 35.7 53.6C34.4 54.5 33.1 55.2 32 55.2Z", "cx": 32.0, "cy": 27.0, "gap": 6.0, "rx": 3.0, "ry": 4.1, "glasses": false, "maxX": 6.0, "maxY": 4.5, "name": "蜜桃 · Peach", "desc": "爱心"}];
+const f = n => +n.toFixed(2);
+function eyes(m) {
+  const L = m.cx - m.gap, R = m.cx + m.gap, lens = m.ry + 2.3;
+  const arc = x => `M ${f(x - m.rx - .6)} ${f(m.cy + 1.2)} Q ${x} ${f(m.cy - m.ry - .6)} ${f(x + m.rx + .6)} ${f(m.cy + 1.2)}`;
+  const glasses = m.glasses ? `<g class="mascot-glasses" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="${L}" cy="${m.cy}" r="${f(lens)}"/><circle cx="${R}" cy="${m.cy}" r="${f(lens)}"/>
+      <path d="M ${f(L + lens)} ${m.cy} H ${f(R - lens)}"/></g>` : "";
+  return `${glasses}<g class="mascot-eyes" style="transform-origin:${m.cx}px ${m.cy}px">
+      <g class="eyes-normal" fill="#fff"><ellipse class="mascot-eye" cx="${L}" cy="${m.cy}" rx="${m.rx}" ry="${m.ry}"/><ellipse class="mascot-eye" cx="${R}" cy="${m.cy}" rx="${m.rx}" ry="${m.ry}"/></g>
+      <g class="eyes-reply" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="${arc(L)}"/><path d="${arc(R)}"/></g></g>`;
+}
+function svg(m, i) {
+  return `<svg class="bot-mascot mascot-${m.id}" data-id="${m.id}" viewBox="0 0 64 64" aria-hidden="true">
+    <g class="mascot-flip"><g class="mascot-lean">
+    <g class="mascot-body" style="animation-delay:${-(i * 0.47).toFixed(2)}s">
+      <path class="mascot-shape" d="${m.path}" fill="${m.color}"/>
+      <g class="mascot-gaze" style="transform-origin:${m.cx}px ${m.cy}px">${eyes(m)}</g>
+    </g></g></g></svg>`;
+}
+const idx = id => MASCOTS.findIndex(m => m.id === id);
+document.getElementById("big").innerHTML = ["hex", "star", "peach"].map(id => svg(MASCOTS[idx(id)], idx(id))).join("");
+document.getElementById("grid").innerHTML = MASCOTS.map((m, i) =>
+  `<div class="cell">${svg(m, i)}<div class="cell-name">${m.name}</div><div class="cell-desc">${m.desc}</div></div>`).join("");
+const sideBusy = { boost: true };
+document.getElementById("sidebar").innerHTML = MASCOTS.slice(0, 6).map((m, i) =>
+  `<div class="rail-bot-row" data-side="${m.id}">${svg(m, i)}<div><b style="font-size:13px">${m.name}</b><small>${sideBusy[m.id] ? "回复中…（忙碌 = jiggle）" : "闲置（极轻呼吸，hover 眨眼）"}</small></div></div>`).join("");
+document.querySelectorAll("[data-side=boost] .bot-mascot").forEach(el => el.classList.add("is-busy", "is-replying"));
+document.querySelectorAll(".bubble-row").forEach(row => {
+  const i = idx(row.dataset.av);
+  row.insertAdjacentHTML("afterbegin", svg(MASCOTS[i], i));
+});
+
+/* ===== 悬停跟随：与 mascotGaze.ts 同一算法 —— 每只头像只听自己的 pointerenter/move/leave ===== */
+const TURN_SQUEEZE = 0.1, LEAN_DEG = 5, LEAN_SHIFT = 1.4, LEAN_LIFT = 0.8;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function look(r, px, py, m) {
+  const half = Math.max(r.width, r.height) / 2;
+  let nx = (px - (r.left + r.width / 2)) / half, ny = (py - (r.top + r.height / 2)) / half;
+  const len = Math.hypot(nx, ny);
+  if (len < .02) return ["", ""];
+  const t = Math.min(1, len), reach = 1 - (1 - t) * (1 - t);
+  nx = nx / len * reach; ny = ny / len * reach;
+  return [
+    `translate(${(nx * m.maxX).toFixed(2)}px, ${(ny * m.maxY).toFixed(2)}px) scaleX(${(1 - TURN_SQUEEZE * Math.abs(nx)).toFixed(3)})`,
+    `translate(${(nx * LEAN_SHIFT).toFixed(2)}px, ${(ny * LEAN_LIFT).toFixed(2)}px) rotate(${(nx * LEAN_DEG).toFixed(2)}deg)`,
+  ];
+}
+function playFlip(av) {
+  if (reduced) return;
+  const el = av.querySelector(".mascot-flip");
+  el.classList.remove("is-flipping"); void el.getBoundingClientRect(); el.classList.add("is-flipping");
+  el.addEventListener("animationend", function done(e) { if (e.target !== el) return; el.classList.remove("is-flipping"); el.removeEventListener("animationend", done); });
+}
+document.querySelectorAll(".bot-mascot").forEach(el => {
+  el.addEventListener("dblclick", () => playFlip(el));
+  if (reduced) return;
+  const m = MASCOTS[idx(el.dataset.id)], gaze = el.querySelector(".mascot-gaze"), lean = el.querySelector(".mascot-lean");
+  let pointer = null, frame = 0;
+  const write = () => {
+    frame = 0;
+    const [g, l] = pointer ? look(el.getBoundingClientRect(), pointer.x, pointer.y, m) : ["", ""];
+    gaze.style.transform = g; lean.style.transform = l;
+  };
+  const move = e => { pointer = { x: e.clientX, y: e.clientY }; if (!frame) frame = requestAnimationFrame(write); };
+  const enter = e => { el.classList.add("is-gazing"); move(e); };
+  const leave = () => { el.classList.remove("is-gazing"); pointer = null; if (!frame) frame = requestAnimationFrame(write); };
+  el.addEventListener("pointerenter", enter); el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave); el.addEventListener("pointercancel", leave);
+});
+
+const stageAvatars = () => document.querySelectorAll(".big .bot-mascot, .grid .bot-mascot, .chat .bot-mascot");
+function setState(state) {
+  stageAvatars().forEach(av => {
+    av.classList.remove("is-thinking", "is-replying", "is-waiting", "is-busy");
+    if (state !== "idle") av.classList.add("is-" + state, "is-busy");
+  });
+}
+document.getElementById("controls").addEventListener("click", e => {
+  const btn = e.target.closest("button"); if (!btn) return;
+  if (btn.dataset.state) {
+    document.querySelectorAll("#controls [data-state]").forEach(b => b.classList.toggle("active", b === btn));
+    setState(btn.dataset.state);
+  } else if (btn.dataset.action === "boost") {
+    stageAvatars().forEach(av => { av.classList.remove("is-boost"); void av.getBoundingClientRect(); av.classList.add("is-boost"); setTimeout(() => av.classList.remove("is-boost"), 600); });
+  } else if (btn.dataset.action === "flip") {
+    stageAvatars().forEach((av, i) => setTimeout(() => playFlip(av), i * 60));
+  } else if (btn.dataset.action === "blink") {
+    stageAvatars().forEach(blink);
+  }
+});
+function blink(av) { av.classList.add("is-blinking"); setTimeout(() => av.classList.remove("is-blinking"), 130); }
+// 与组件一致：每只独立 3.2–5.6s 随机眨眼（回复中不眨）。侧边栏只在 hover/忙碌时由 CSS 眨眼。
+stageAvatars().forEach(av => {
+  const loop = () => setTimeout(() => { if (!av.classList.contains("is-replying")) blink(av); loop(); }, 3200 + Math.random() * 2400);
+  loop();
+});
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<resources>
+    <!-- Android 12+ draws its own launch screen: same surface as the app, so there is no flash. -->
+    <style name="Theme.BadBot" parent="Base.Theme.BadBot">
+        <item name="android:windowSplashScreenBackground">@color/badbot_surface</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+    </style>
+</resources>

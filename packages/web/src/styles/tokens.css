@@ -1,0 +1,521 @@
+/*
+ * Design tokens for both interface styles (data-ui-style, utils/uiStyle.ts). The rules for using them
+ * are in docs/ui-design.md. Blocks, in file order:
+ *
+ *   :root                           Modern light palette, plus the type scale, radii, shadows, motion and
+ *                                   layout sizes both styles share. Ends with "legacy aliases": old names
+ *                                   kept for existing rules, not for new code.
+ *   :root[data-accent="…"]          Accent presets, light. The default blue has no attribute
+ *                                   (utils/accent.ts removes it). Their --user-bubble is classic's filled
+ *                                   bubble; chat.css re-tints it for modern under :root[data-accent].
+ *   @media (prefers-color-scheme)   Dark fallback, with its own accent presets. index.html sets data-theme
+ *                                   before the first paint, so the block below normally wins.
+ *   :root[data-theme="dark"]        Dark palette with the same token names.
+ *   :root[data-ui-style="classic"]  Classic (bot-taste) surfaces and bubbles, light, then dark.
+ *   :root[data-theme="dark"][data-accent="…"]  Accent presets, dark.
+ *   :root:not([data-ui-style="classic"])  Modern-only floating-surface shadows, dividers and radii,
+ *                                   light, then dark.
+ *   @media (max-width: 768px)       Phone type scale: the body size (--fs-md) is 16px, so iOS Safari does
+ *                                   not zoom into a field.
+ *
+ * styles/tokens.test.ts checks text contrast (4.5:1) with copies of these values: change both together.
+ */
+:root {
+  color-scheme: light;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* surfaces */
+  --canvas: #ffffff; /* panels and pages; the chat wallpaper is painted on .app-container */
+  --rail: #ffffff;
+  --surface: #ffffff;
+  /* Overlays and inset panels sit one step above the surface they cover, never below it. */
+  --surface-raised: #ffffff;
+  --surface-sunken: #f4f4f5;
+  --recessed: rgba(28, 28, 28, 0.04);
+  --hover: rgba(0, 0, 0, 0.06);
+  --selected: #3390ec;
+  --user-bubble: #eeffde;
+  --user-bubble-text: #000000;
+  /* Darkened from Telegram's #4fae4e: 12px text on the #eeffde bubble was 2.67:1. */
+  --user-bubble-time: #2b7a2b;
+  --assistant-bubble: #ffffff;
+  --assistant-bubble-text: #000000;
+  --assistant-bubble-time: #707579;
+  --overlay: #00000080;
+
+  /* lines */
+  --line: #1c1c1c14;
+  --line-strong: rgba(28, 28, 28, 0.16);
+
+  /* text */
+  --ink: #1c1c1c;
+  --ink-hover: #000000;
+  --body: #1c1c1c;
+  --muted: #1c1c1cad;
+  --faint: rgba(28, 28, 28, 0.62);
+  --placeholder: rgba(28, 28, 28, 0.4);
+  --on-ink: #ffffff;
+
+  /* accent: bot-taste primary blue #1680f3 / focus #1e86fc */
+  --accent: #1680f3;
+  --accent-ink: #0b63c5;
+  --accent-soft: rgba(22, 128, 243, 0.1);
+  /* Filled controls carry a white label and the selected conversation row puts white at 86–92% on the
+     same fill, so they use the deep end of the accent ramp instead of the accent itself, which is
+     tuned for text and tints. Light: the preset's own ink. Dark: the accent darkened by
+     --accent-fill-mix until even the faintest white stays above 4.5:1 (see the dark palettes). */
+  --accent-fill: var(--accent-ink);
+  --focus-ring: #1e86fc;
+
+  /* text selection: uses the same contrast-checked fill as primary controls so every ink
+     (including --muted and --accent-ink) stays >= 4.5:1 instead of inheriting --selected. */
+  --selection-bg: var(--accent-fill);
+  --selection-ink: #ffffff;
+  --selection-on-fill-bg: #ffffff;
+  --selection-on-fill-ink: #1c1c1c;
+
+  /* accent presets */
+  --preset-blue: #1680f3;
+  --preset-purple: #8b5cf6;
+  --preset-green: #10b981;
+  --preset-orange: #f97316;
+  --preset-rose: #f43f5e;
+
+  /* status */
+  --success: #14c16f;
+  --success-ink: #0f7b43;
+  --success-soft: #e8f7ee;
+  --warning: #f59312;
+  --warning-ink: #974900;
+  --warning-soft: #fdf5e6;
+  --danger: #cd2834;
+  --danger-ink: var(--danger);
+  /* Filled danger controls carry a white label, so they use --danger-fill: the dark palette lightens
+     --danger for text and keeps a deep red here, because one red cannot serve both roles there. */
+  --danger-fill: var(--danger);
+  --danger-soft: #fb2b3e17;
+  --info: #1680f3;
+  --info-ink: #0b63c5;
+  --info-soft: #eaf3fe;
+
+  /* geometry */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-control: 8px;
+  --r-sidebar-row: 10px;
+  --r-card: 12px;
+  --r-menu: 12px;
+  --r-menu-row: 6px;
+  --r-panel: 16px;
+  --r-bubble: 18px;
+  --r-composer: 26px;
+  --r-pill: 999px;
+  --h-control-sm: 28px;
+  --h-control: 32px;
+  --h-control-lg: 36px;
+
+  /* elevation */
+  --shadow-soft: 0 4px 18px #1c1c1c14, 0 1px 3px #1c1c1c0f;
+  --shadow-menu: 0 4px 18px #1c1c1c14, 0 1px 3px #1c1c1c0f;
+  --shadow-modal: 0 18px 60px rgba(28, 28, 28, 0.2);
+  --shadow-composer: 0 4px 18px #1c1c1c14, 0 1px 3px #1c1c1c0f;
+  --shadow-pill: 0 4px 18px #1c1c1c14, 0 1px 3px #1c1c1c0f;
+  /* Floating cards: (background → card → overlay). In light the separation is a white card plus this
+     soft shadow; in dark the shadow is dropped, because black on a black wallpaper cannot show, and a
+     1px --line hairline (which is light there) plus the lighter --surface does the work instead. */
+  --card-shadow: 0 1px 8px 1px rgba(28, 28, 28, 0.12);
+  --card-shadow-lg: 0 8px 30px rgba(28, 28, 28, 0.18), 0 1px 4px rgba(28, 28, 28, 0.06);
+
+  /* type scale: 16/24 body, 14/20 menus, 18/26 titles */
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 15px;
+  --fs-lg: 16px;
+  --fs-xl: 18px;
+  --fs-2xl: 24px;
+
+  --lh-2xs: 15px;
+  --lh-xs: 16px;
+  --lh-sm: 20px;
+  --lh-md: 22px;
+  --lh-lg: 24px;
+  --lh-xl: 26px;
+  --lh-2xl: 32px;
+
+  /* motion */
+  --ease: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-rail: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-instant: 50ms;
+  --dur-fast: 100ms;
+  --dur: 150ms;
+  --dur-slow: 200ms;
+  /* Things that travel (a sent message, the list making room): utils/motion.ts holds the same values. */
+  --move-ms: 300ms;
+  --curve-x: cubic-bezier(0.23, 1, 0.32, 1);
+  --curve-y: cubic-bezier(0.1992, 0.0106, 0.2792, 0.9103);
+
+  /* layout */
+  --rail-width: 248px;
+  --rail-collapsed-width: 64px;
+  --content-width: 720px;
+  --sidebar-width: var(--rail-width);
+
+  /* ---- legacy aliases (do not use in new code) ---- */
+  --bg-app: var(--canvas);
+  --bg-sidebar: var(--rail);
+  --bg-card: var(--surface);
+  --bg-card-subtle: var(--surface-sunken);
+  --bg-hover: var(--hover);
+  --bg-active: var(--selected);
+  --border-subtle: var(--line);
+  --border-strong: var(--line-strong);
+  --text-main: var(--ink);
+  --text-muted: var(--muted);
+  --text-faint: var(--faint);
+  --text-inverse: var(--on-ink);
+  --bubble-user-bg: var(--user-bubble);
+  --bubble-user-text: #ffffff;
+  --bubble-assistant-bg: var(--assistant-bubble);
+  --bubble-assistant-border: transparent;
+  --primary: var(--ink);
+  --primary-hover: var(--ink-hover);
+  --primary-faint: var(--hover);
+  --success-faint: var(--success-soft);
+  --warning-faint: var(--warning-soft);
+  --danger-faint: var(--danger-soft);
+  --info-faint: var(--info-soft);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: var(--shadow-menu);
+  --shadow-lg: var(--shadow-modal);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-card);
+  --radius-lg: var(--r-panel);
+  --radius-full: var(--r-pill);
+}
+
+/* Theme accent presets (light mode) */
+:root[data-accent="blue"] {
+  --accent: #1680f3;
+  --accent-ink: #0b63c5;
+  --accent-soft: rgba(22, 128, 243, 0.1);
+  --focus-ring: #1e86fc;
+  --user-bubble: #126fd4;
+}
+
+:root[data-accent="purple"] {
+  --accent: #8b5cf6;
+  --accent-ink: #6d28d9;
+  --accent-soft: rgba(139, 92, 246, 0.12);
+  --focus-ring: #8b5cf6;
+  --user-bubble: #7c3aed;
+}
+
+:root[data-accent="green"] {
+  --accent: #10b981;
+  /* Deepened from #047857: --accent-fill is this ink, and the selected row's 86% white preview was
+     4.49:1 on it. */
+  --accent-ink: #046a4d;
+  --accent-soft: rgba(16, 185, 129, 0.12);
+  --focus-ring: #10b981;
+  --user-bubble: #059669;
+}
+
+:root[data-accent="orange"] {
+  --accent: #f97316;
+  /* Deepened from #c2410c: the selected row's 86% white preview was 4.22:1 on that fill. */
+  --accent-ink: #ab390b;
+  --accent-soft: rgba(249, 115, 22, 0.12);
+  --focus-ring: #f97316;
+  --user-bubble: #ea580c;
+}
+
+:root[data-accent="rose"] {
+  --accent: #f43f5e;
+  --accent-ink: #be123c;
+  --accent-soft: rgba(244, 63, 94, 0.12);
+  --focus-ring: #f43f5e;
+  --user-bubble: #e11d48;
+}
+
+/* Dark palette. theme.ts always writes data-theme; the media query covers first paint. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --canvas: #161616;
+    --rail: #121212;
+    --surface: #1e1e1e;
+    --surface-raised: #2a2a2a;
+    --surface-sunken: #181818;
+    --recessed: rgba(255, 255, 255, 0.04);
+    --hover: rgba(255, 255, 255, 0.06);
+    --selected: rgba(255, 255, 255, 0.1);
+    --user-bubble: #126fd4;
+    --assistant-bubble: rgba(255, 255, 255, 0.06);
+    --overlay: rgba(0, 0, 0, 0.65);
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --ink: #ededed;
+    --ink-hover: #ffffff;
+    --body: #ededed;
+    --muted: rgba(255, 255, 255, 0.68);
+    --faint: rgba(255, 255, 255, 0.5);
+    --placeholder: rgba(255, 255, 255, 0.4);
+    --on-ink: #161616;
+    --accent: #1680f3;
+    /* Tinted chips/badges need a lighter blue to stay readable on dark surfaces. #5a9cf5 was 4.04:1
+       on the accent tint; #7ab0f8 clears it there and on every surface. */
+    --accent-ink: #7ab0f8;
+    --accent-soft: rgba(22, 128, 243, 0.18);
+    /* The share of the (bright) dark-theme accent that survives into a filled control. A preset whose
+       accent is too bright to keep that share overrides --accent-fill-mix instead of the formula. */
+    --accent-fill: color-mix(in srgb, var(--accent) var(--accent-fill-mix, 62%), #000);
+    --focus-ring: #1e86fc;
+    --success: #14c16f;
+    --success-ink: #34d399;
+    --success-soft: rgba(20, 193, 111, 0.15);
+    --warning: #f59312;
+    --warning-ink: #fbbf24;
+    --warning-soft: rgba(245, 147, 18, 0.15);
+    /* The same red is used for text on dark surfaces, where #fb2b3e measured 3.67:1; the filled danger
+       control keeps a deep red through --danger-fill, which still carries a white label. */
+    --danger: #ff7d8a;
+    --danger-ink: #ff7d8a;
+    --danger-fill: #c81e2e;
+    --danger-soft: rgba(251, 43, 62, 0.18);
+    --info: #1680f3;
+    --info-ink: #7ab0f8;
+    --info-soft: rgba(22, 128, 243, 0.18);
+    --shadow-soft: 0 4px 18px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-menu: 0 4px 18px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-modal: 0 18px 60px rgba(0, 0, 0, 0.6);
+    --shadow-composer: 0 4px 18px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-pill: 0 4px 18px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --card-shadow: none;
+    --card-shadow-lg: none;
+  }
+
+  :root:not([data-theme="light"])[data-accent="blue"] {
+    --accent: #1680f3;
+    --accent-ink: #7ab0f8;
+    --accent-soft: rgba(22, 128, 243, 0.18);
+    --focus-ring: #1e86fc;
+    --user-bubble: #126fd4;
+  }
+
+  :root:not([data-theme="light"])[data-accent="purple"] {
+    --accent: #a78bfa;
+    --accent-ink: #c4b5fd;
+    --accent-soft: rgba(167, 139, 250, 0.18);
+    --focus-ring: #a78bfa;
+    --user-bubble: #7c3aed;
+  }
+
+  :root:not([data-theme="light"])[data-accent="green"] {
+    --accent: #34d399;
+    --accent-ink: #6ee7b7;
+    --accent-soft: rgba(52, 211, 153, 0.18);
+    --accent-fill-mix: 54%;
+    --focus-ring: #34d399;
+    --user-bubble: #059669;
+  }
+
+  :root:not([data-theme="light"])[data-accent="orange"] {
+    --accent: #fb923c;
+    --accent-ink: #fdba74;
+    --accent-soft: rgba(251, 146, 60, 0.18);
+    --accent-fill-mix: 58%;
+    --focus-ring: #fb923c;
+    --user-bubble: #ea580c;
+  }
+
+  :root:not([data-theme="light"])[data-accent="rose"] {
+    --accent: #fb7185;
+    --accent-ink: #fda4af;
+    --accent-soft: rgba(244, 63, 94, 0.18);
+    --focus-ring: #fb7185;
+    --user-bubble: #e11d48;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0f151b;
+  --rail: #151e27;
+  --surface: #212d3b;
+  --surface-raised: #2e3c4d;
+  --surface-sunken: #18222d;
+  --recessed: rgba(255, 255, 255, 0.04);
+  --hover: rgba(255, 255, 255, 0.08);
+  --selected: #3390ec;
+  --user-bubble: #2b5278;
+  --user-bubble-text: #ffffff;
+  --user-bubble-time: rgba(255, 255, 255, 0.7);
+  --assistant-bubble: #1d2733;
+  --assistant-bubble-text: #ffffff;
+  --assistant-bubble-time: #7d8b99;
+  --overlay: rgba(0, 0, 0, 0.65);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --ink: #ededed;
+  --ink-hover: #ffffff;
+  --body: #ededed;
+  --muted: rgba(255, 255, 255, 0.68);
+  --faint: rgba(255, 255, 255, 0.5);
+  --placeholder: rgba(255, 255, 255, 0.4);
+  --on-ink: #161616;
+  --accent: #3390ec;
+  /* Tinted chips/badges need a lighter blue to stay readable on dark surfaces. #5a9cf5 was 4.04:1
+     on the accent tint; #7ab0f8 clears it there and on every surface. */
+  --accent-ink: #7ab0f8;
+  --accent-soft: rgba(22, 128, 243, 0.18);
+  /* See the media-query palette above: the share of the accent that survives into a filled control. */
+  --accent-fill: color-mix(in srgb, var(--accent) var(--accent-fill-mix, 62%), #000);
+  --focus-ring: #1e86fc;
+  --success: #14c16f;
+  --success-ink: #34d399;
+  --success-soft: rgba(20, 193, 111, 0.15);
+  --warning: #f59312;
+  --warning-ink: #fbbf24;
+  --warning-soft: rgba(245, 147, 18, 0.15);
+  /* See the media-query palette above: light enough for text, deep enough under white for a fill. */
+  --danger: #ff7d8a;
+  --danger-ink: #ff7d8a;
+  --danger-fill: #c81e2e;
+  --danger-soft: rgba(251, 43, 62, 0.18);
+  --info: #1680f3;
+  --info-ink: #7ab0f8;
+  --info-soft: rgba(22, 128, 243, 0.18);
+  --shadow-menu: 0 4px 18px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-modal: 0 18px 60px rgba(0, 0, 0, 0.6);
+  --shadow-composer: 0 4px 18px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-pill: 0 4px 18px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --card-shadow: none;
+  --card-shadow-lg: none;
+}
+
+/* Classic workbench theme overrides */
+:root[data-ui-style="classic"] {
+  --canvas: #fcfcfc;
+  --rail: #f5f5f5;
+  --surface: #ffffff;
+  --surface-sunken: #f5f5f5;
+  --hover: #1c1c1c0f;
+  --selected: #1c1c1c14;
+  --user-bubble: #126fd4;
+  --user-bubble-text: #ffffff;
+  --user-bubble-time: rgba(255, 255, 255, 0.7);
+  --assistant-bubble: #1c1c1c0f;
+  --assistant-bubble-text: #1c1c1c;
+  --assistant-bubble-time: #1c1c1cad;
+}
+
+:root[data-theme="dark"][data-ui-style="classic"] {
+  --canvas: #161616;
+  --rail: #121212;
+  --surface: #1e1e1e;
+  --surface-raised: #2a2a2a;
+  --surface-sunken: #181818;
+  /* The light classic block sets these as ink alphas; on a dark canvas they vanish, taking the
+     selected row, every hover and the approval command box with them. */
+  --hover: rgba(255, 255, 255, 0.06);
+  --selected: rgba(255, 255, 255, 0.1);
+  --user-bubble: #126fd4;
+  --user-bubble-text: #ffffff;
+  --assistant-bubble: rgba(255, 255, 255, 0.06);
+  --assistant-bubble-text: #ededed;
+  --assistant-bubble-time: rgba(237, 237, 237, 0.68);
+}
+
+:root[data-theme="dark"][data-accent="blue"] {
+  --accent: #1680f3;
+  --accent-ink: #7ab0f8;
+  --accent-soft: rgba(22, 128, 243, 0.18);
+  --focus-ring: #1e86fc;
+  --user-bubble: #126fd4;
+}
+
+:root[data-theme="dark"][data-accent="purple"] {
+  --accent: #a78bfa;
+  --accent-ink: #c4b5fd;
+  --accent-soft: rgba(167, 139, 250, 0.18);
+  --focus-ring: #a78bfa;
+  --user-bubble: #7c3aed;
+}
+
+:root[data-theme="dark"][data-accent="green"] {
+  --accent: #34d399;
+  --accent-ink: #6ee7b7;
+  --accent-soft: rgba(52, 211, 153, 0.18);
+  --accent-fill-mix: 54%;
+  --focus-ring: #34d399;
+  --user-bubble: #059669;
+}
+
+:root[data-theme="dark"][data-accent="orange"] {
+  --accent: #fb923c;
+  --accent-ink: #fdba74;
+  --accent-soft: rgba(251, 146, 60, 0.18);
+  --accent-fill-mix: 58%;
+  --focus-ring: #fb923c;
+  --user-bubble: #ea580c;
+}
+
+:root[data-theme="dark"][data-accent="rose"] {
+  --accent: #fb7185;
+  --accent-ink: #fda4af;
+  --accent-soft: rgba(244, 63, 94, 0.18);
+  --focus-ring: #fb7185;
+  --user-bubble: #e11d48;
+}
+
+/* Modern-only elevation and radii, after Telegram Web. A floating panel has no outline, only a tight
+   shadow, and in dark the step from wallpaper to card does the separating; lines inside a panel are
+   darker than the card, never a light hairline. Radius follows size: menus 16, panels 24. Classic
+   keeps --card-shadow and its hairlines, so none of the shared tokens above are re-pointed here. */
+:root:not([data-ui-style="classic"]) {
+  --float-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+  /* Negative spread: the header capsule's shadow stays under its lower edge. */
+  --float-header-shadow: 0 1px 5px -1px rgba(0, 0, 0, 0.21);
+  /* The details drawer really is lifted over the chat, so it keeps a deep shadow. */
+  --float-shadow-lg: var(--card-shadow-lg);
+  --panel-divider: var(--line);
+  --menu-surface: color-mix(in srgb, var(--surface) 85%, transparent);
+  --menu-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+  --menu-motion: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --r-float: 24px;
+  --r-float-menu: 16px;
+}
+
+:root[data-theme="dark"]:not([data-ui-style="classic"]) {
+  --float-shadow: 0 0 4px rgba(0, 0, 0, 0.24);
+  --float-header-shadow: 0 0 4px rgba(0, 0, 0, 0.24);
+  --float-shadow-lg: 0 0 4px rgba(0, 0, 0, 0.24), 0 8px 30px rgba(0, 0, 0, 0.4);
+  --panel-divider: #0f151b;
+}
+
+/* Responsive mobile scale (≤ 768px): body/inputs up to 16-17px (fixes iOS Safari auto-zoom), headings max +2 */
+@media (max-width: 768px) {
+  :root {
+    --fs-2xs: 11px;
+    --fs-xs: 12px;
+    --fs-sm: 14px;
+    --fs-md: 16px;
+    --fs-lg: 17px;
+    --fs-xl: 19px;
+    --fs-2xl: 24px;
+
+    --lh-2xs: 15px;
+    --lh-xs: 16px;
+    --lh-sm: 20px;
+    --lh-md: 22px;
+    --lh-lg: 25px;
+    --lh-xl: 27px;
+    --lh-2xl: 32px;
+  }
+}

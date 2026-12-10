@@ -1,0 +1,44 @@
+{
+  "name": "badbot",
+  "version": "0.1.1",
+  "description": "本机运行的 BadBot 助手",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xxzcode/badbot.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://badbot.cc",
+  "bugs": {
+    "url": "https://github.com/xxzcode/badbot/issues"
+  },
+  "type": "module",
+  "bin": {
+    "badbot": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "files": [
+    "dist",
+    "site",
+    "web",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "build": "pnpm --filter @pibot/server build && tsc -p tsconfig.json",
+    "typecheck": "pnpm --filter @pibot/server build && tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json --noEmit && node --experimental-strip-types --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@pibot/server": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

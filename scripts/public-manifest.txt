@@ -1,0 +1,48 @@
+# What the public export may contain; scripts/check-public-export.mjs fails on anything else.
+# `dir/` covers a folder, `dir/*.ext` matching files directly in it, other lines one exact path.
+# A new top-level entry, a new package or a new folder under docs/ is private until someone adds it here.
+#
+# Size of the last reviewed export. An export more than 50 files or 20% bytes bigger fails until someone
+# has looked at what was added and raised these numbers.
+files 1164
+bytes 16020626
+
+.github/
+docs/*.md
+docs/design/*.html
+docs/design/logo/
+docs/screenshots/readme/
+packages/android/
+packages/cli/
+packages/core/
+packages/desktop/
+packages/protocol/
+packages/server/
+packages/web/
+packages/website/
+scripts/
+tests/chaos/
+tests/e2e/
+
+.dockerignore
+.env.example
+.gitattributes
+.gitignore
+AGENTS.md
+CHANGELOG.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+Dockerfile
+LICENSE
+NOTICE
+README.en.md
+README.md
+SECURITY.md
+THIRD_PARTY_NOTICES.md
+docker-compose.yml
+docker-compose.tailscale.yml
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+tsconfig.base.json
+wrangler.jsonc

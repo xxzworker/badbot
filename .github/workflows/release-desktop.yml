@@ -54,7 +54,7 @@ jobs:
         if: ${{ inputs.publish == true }}
         run: pnpm --filter @pibot/desktop ${{ matrix.command }}
       - name: Upload desktop artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}
           path: packages/desktop/release/*

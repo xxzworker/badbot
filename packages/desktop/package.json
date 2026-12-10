@@ -24,7 +24,7 @@
     "dist:release:linux": "pnpm --filter @pibot/core build && pnpm --filter @pibot/server build && pnpm --filter @pibot/web build && pnpm run build && pnpm run stage-runtime && electron-builder --linux --x64 --publish always"
   },
   "devDependencies": {
-    "electron": "45.2.3",
+    "electron": "45.6.1",
     "electron-builder": "26.18.0"
   },
   "build": {
